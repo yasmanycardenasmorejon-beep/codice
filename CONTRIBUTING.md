@@ -10,9 +10,13 @@ Gracias por querer mejorar Códice. Este documento explica cómo reportar errore
 - No añadas binarios grandes, instaladores, `.vsix`, bases de datos de prueba ni proyectos personales al repositorio. Los binarios van en **Releases**.
 - El núcleo de Códice está pensado para no depender de paquetes externos obligatorios. Si tu cambio necesita una librería de terceros, pregunta antes e indica por qué es necesario.
 
+## Plantillas
+
+GitHub trae plantillas para error, propuesta y documentación en `.github/ISSUE_TEMPLATE/`. Úsalas para no perder datos y acelerar la revisión.
+
 ## Reportar un error
 
-Abre un issue con:
+Abre un issue usando la plantilla **Informe de error**:
 
 - Versión: `codice --version` (o la build/commit que estés usando).
 - Sistema operativo y arquitectura, por ejemplo Linux x86_64, Windows 11 x64 o macOS Apple Silicon.
@@ -27,7 +31,7 @@ Si el problema es de seguridad, no publiques un exploit o datos sensibles en un 
 
 ## Proponer una mejora
 
-- Explica el problema o la necesidad.
+Usa la plantilla **Propuesta o mejora**. Explica el problema o la necesidad.
 - Propón la solución y por qué es mejor que la actual.
 - Menciona alternativas y el alcance: qué incluye y qué queda fuera.
 - Si cambia la sintaxis, el comportamiento o una librería, explica el impacto y cómo se migraría.
