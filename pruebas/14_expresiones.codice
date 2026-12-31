@@ -1,0 +1,18 @@
+a = 10
+b = 20
+c = 30
+
+imprimir("a == b:", a == b)
+imprimir("a != b:", a != b)
+imprimir("a < b:", a < b)
+imprimir("a > b:", a > b)
+imprimir("a <= b:", a <= b)
+imprimir("a >= b:", a >= b)
+imprimir("a + b == c:", a + b == c)
+imprimir("a * b > c:", a * b > c)
+
+si a == b
+    imprimir("a es igual a b")
+sino si a != b
+    imprimir("a es diferente a b")
+fin

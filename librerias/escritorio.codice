@@ -1,0 +1,460 @@
+# Biblioteca de aplicaciones de escritorio para Codice
+# Se usa con:  importar "escritorio" como escritorio
+#
+# Las aplicaciones de escritorio se ejecutan desde la terminal:
+#     codice mi_app.codice
+# (el editor con terminal integrada tambien las ejecuta, aunque lo
+#  recomendable es usar la terminal del sistema.)
+
+variable colores = {
+    "blanco": "white", "negro": "black", "rojo": "red", "verde": "green",
+    "azul": "blue", "amarillo": "yellow", "gris": "gray", "gris_claro": "lightgray",
+    "naranja": "orange", "morado": "purple", "rosa": "pink", "cian": "cyan",
+    "marron": "brown", "dorado": "gold", "plata": "silver", "turquesa": "turquoise",
+}
+
+funcion color_de(nombre)
+    si nombre en colores
+        retornar colores[nombre]
+    fin
+    retornar nombre
+fin
+
+funcion color(nombre)
+    retornar color_de(nombre)
+fin
+
+funcion _opciones(opciones)
+    si opciones == nulo
+        retornar nulo
+    fin
+    variable copia = {}
+    para cada clave en opciones.claves()
+        copia[clave] = opciones[clave]
+    fin
+    si "color" en copia
+        copia["color"] = color_de(copia["color"])
+    fin
+    si "fondo" en copia
+        copia["fondo"] = color_de(copia["fondo"])
+    fin
+    retornar copia
+fin
+
+# ---- ventanas ----
+funcion aplicacion(titulo = "Códice", ancho = 800, alto = 600)
+    retornar gui_ventana(titulo, ancho, alto)
+fin
+
+funcion ventana(titulo = "Códice", ancho = 800, alto = 600)
+    retornar gui_ventana(titulo, ancho, alto)
+fin
+
+funcion ventana_secundaria(titulo = "Codice", ancho = 700, alto = 520, padre = nulo)
+    retornar gui_ventana_secundaria(titulo, ancho, alto, padre)
+fin
+
+funcion tamano(ventana)
+    retornar gui_ventana_tamano(ventana)
+fin
+
+funcion hijos(ventana)
+    retornar gui_ventana_hijos(ventana)
+fin
+
+funcion maximizar(ventana)
+    retornar gui_ventana_maximizar(ventana)
+fin
+
+funcion geometria(control)
+    retornar gui_geometria(control)
+fin
+
+funcion ruta_recurso(relativa)
+    retornar gui_ruta_recurso(relativa)
+fin
+
+funcion boton_icono(ventana, ruta, texto, accion, compuesto = "top")
+    retornar gui_boton_icono(ventana, ruta, texto, accion, compuesto)
+fin
+
+funcion lista_evento(lista, manejador)
+    retornar gui_lista_evento(lista, manejador)
+fin
+
+funcion lista_agregar(lista, texto)
+    retornar gui_lista_agregar(lista, texto)
+fin
+
+funcion lista_quitar(lista, indice)
+    retornar gui_lista_quitar(lista, indice)
+fin
+
+funcion lista_vaciar(lista)
+    retornar gui_lista_vaciar(lista)
+fin
+
+funcion lista_indice(lista)
+    retornar gui_lista_indice(lista)
+fin
+
+funcion lista_texto(lista, indice)
+    retornar gui_lista_texto(lista, indice)
+fin
+
+funcion lista_seleccionar(lista, indice)
+    retornar gui_lista_seleccionar(lista, indice)
+fin
+
+funcion foco(control)
+    retornar gui_foco(control)
+fin
+
+funcion separador(ventana, horizontal = verdadero)
+    retornar gui_separador(ventana, horizontal)
+fin
+
+funcion pestana_elegir(cuaderno, indice)
+    retornar gui_pestana_elegir(cuaderno, indice)
+fin
+
+funcion pestana_cerrar(cuaderno, indice)
+    retornar gui_pestana_cerrar(cuaderno, indice)
+fin
+
+funcion cuaderno_actual(cuaderno)
+    retornar gui_cuaderno_actual(cuaderno)
+fin
+
+funcion menu_contextual(ventana, opciones)
+    retornar gui_menu_contextual(ventana, opciones)
+fin
+
+funcion panel(ventana, texto = "")
+    retornar gui_panel_control(ventana, texto)
+fin
+
+funcion radio(ventana, texto, accion = nulo)
+    retornar gui_radio(ventana, texto, accion)
+fin
+
+funcion tabla(ventana, columnas = [], titulos = nulo)
+    retornar gui_tabla(ventana, columnas, titulos)
+fin
+
+funcion tabla_titulo(tabla_control, columna, titulo)
+    retornar gui_tabla_titulo(tabla_control, columna, titulo)
+fin
+
+funcion tabla_agregar(tabla_control, valores)
+    retornar gui_tabla_agregar(tabla_control, valores)
+fin
+
+funcion tabla_limpiar(tabla_control)
+    retornar gui_tabla_limpiar(tabla_control)
+fin
+
+funcion arbol(ventana)
+    retornar gui_arbol(ventana)
+fin
+
+funcion arbol_agregar(arbol_control, padre, texto)
+    retornar gui_arbol_agregar(arbol_control, padre, texto)
+fin
+
+funcion arbol_limpiar(arbol_control)
+    retornar gui_arbol_limpiar(arbol_control)
+fin
+
+funcion arbol_expander(arbol_control)
+    retornar gui_arbol_expander(arbol_control)
+fin
+
+funcion arbol_seleccion(arbol_control)
+    retornar gui_arbol_seleccion(arbol_control)
+fin
+
+funcion arbol_evento(arbol_control, manejador)
+    retornar gui_arbol_evento(arbol_control, manejador)
+fin
+
+funcion arbol_texto_seleccion(arbol_control)
+    retornar gui_arbol_texto_seleccion(arbol_control)
+fin
+
+funcion arbol_elegir(arbol_control, iid)
+    retornar gui_arbol_elegir(arbol_control, iid)
+fin
+
+funcion barra_estado(ventana, texto = "Listo")
+    retornar gui_barra_estado(ventana, texto)
+fin
+
+funcion imagen(ventana, ruta)
+    retornar gui_imagen_control(ventana, ruta)
+fin
+
+funcion ejecutar(ventana)
+    gui_ventana_ejecutar(ventana)
+    retornar nulo
+fin
+
+funcion cerrar(ventana)
+    gui_ventana_cerrar(ventana)
+    retornar nulo
+fin
+
+funcion titulo(ventana, texto)
+    gui_ventana_titulo(ventana, texto)
+    retornar nulo
+fin
+
+funcion icono(ventana, ruta)
+    gui_ventana_icono(ventana, ruta)
+    retornar nulo
+fin
+
+# ---- controles ----
+funcion etiqueta(ventana, texto, opciones = nulo)
+    retornar gui_etiqueta(ventana, texto, _opciones(opciones))
+fin
+
+funcion texto_etiqueta(ventana, texto)
+    retornar gui_etiqueta(ventana, texto)
+fin
+
+funcion boton(ventana, texto, accion)
+    retornar gui_boton(ventana, texto, accion)
+fin
+
+funcion campo(ventana, texto = "")
+    retornar gui_entrada(ventana, texto)
+fin
+
+funcion area(ventana, alto = 8, texto = "")
+    retornar gui_area_texto(ventana, alto, texto)
+fin
+
+funcion area_texto(ventana, alto = 8, texto = "")
+    retornar gui_area_texto(ventana, alto, texto)
+fin
+
+funcion zona_txt(ventana, alto = 8, texto = "", scrollbar = verdadero)
+    retornar gui_zona_txt(ventana, alto, texto, scrollbar)
+fin
+
+funcion consola_error(area, texto)
+    retornar gui_consola_error(area, texto)
+fin
+
+funcion caja(ventana, texto = "")
+    retornar gui_marco(ventana, texto)
+fin
+
+funcion marco_plano(ventana, fondo = "#2d2d30", borde = nulo)
+    si borde == nulo
+        retornar gui_marco_plano(ventana, fondo)
+    fin
+    retornar gui_marco_plano(ventana, fondo, borde)
+fin
+
+funcion lista(ventana, elementos = [])
+    retornar gui_lista(ventana, elementos)
+fin
+
+funcion barra(ventana, maximo = 100, valor = 0)
+    retornar gui_barra(ventana, maximo, valor)
+fin
+
+funcion cuaderno(ventana)
+    retornar gui_pestanas(ventana)
+fin
+
+funcion pestana(cuaderno, titulo)
+    retornar gui_pestana_anadir(cuaderno, titulo)
+fin
+
+funcion casilla(ventana, texto, accion = nulo)
+    retornar gui_casilla(ventana, texto, accion)
+fin
+
+funcion desplegable(ventana, elementos = [], accion = nulo)
+    retornar gui_opcion(ventana, elementos, accion)
+fin
+
+funcion escala(ventana, minimo = 0, maximo = 100, accion = nulo)
+    retornar gui_escala(ventana, minimo, maximo, accion)
+fin
+
+funcion tela(ventana, ancho = 320, alto = 220, fondo = "blanco")
+    retornar gui_lienzo(ventana, ancho, alto, color_de(fondo))
+fin
+
+# ---- lectura y escritura ----
+funcion texto_de(control)
+    retornar gui_texto_de(control)
+fin
+
+funcion establecer(control, texto)
+    retornar gui_establecer_texto(control, texto)
+fin
+
+funcion elementos(lista_control)
+    retornar gui_lista_elementos(lista_control)
+fin
+
+funcion establecer_lista(lista_control, elementos)
+    retornar gui_lista_establecer(lista_control, elementos)
+fin
+
+funcion seleccion(lista_control)
+    retornar gui_lista_seleccion(lista_control)
+fin
+
+funcion barra_valor(barra_control, valor)
+    retornar gui_barra_valor(barra_control, valor)
+fin
+
+funcion casilla_estado(casilla_control)
+    retornar gui_casilla_estado(casilla_control)
+fin
+
+# ---- dialogos ----
+funcion mensaje(titulo, texto)
+    gui_mensaje(titulo, texto)
+    retornar nulo
+fin
+
+funcion aviso(titulo, texto)
+    gui_aviso(titulo, texto)
+    retornar nulo
+fin
+
+funcion mensaje_error(titulo, texto)
+    gui_error_gui(titulo, texto)
+    retornar nulo
+fin
+
+funcion preguntar(titulo, texto)
+    retornar gui_preguntar(titulo, texto)
+fin
+
+funcion pedir_texto(titulo, texto)
+    retornar gui_pedir_texto(titulo, texto)
+fin
+
+funcion pedir_numero(titulo, texto)
+    retornar gui_pedir_numero(titulo, texto)
+fin
+
+funcion pedir_entero(titulo, texto)
+    retornar gui_pedir_entero(titulo, texto)
+fin
+
+funcion pedir_archivo(titulo = "Abrir")
+    retornar gui_pedir_archivo(titulo)
+fin
+
+funcion guardar_archivo(titulo = "Guardar", nombre = "archivo.txt")
+    retornar gui_guardar_archivo(titulo, nombre)
+fin
+
+funcion elegir_color(titulo = "Color")
+    retornar gui_elegir_color(titulo)
+fin
+
+# ---- menu ----
+funcion menu(ventana, nombre, accion = nulo)
+    retornar gui_menu(ventana, nombre, accion)
+fin
+
+funcion opcion_menu(ventana, nombre_menu, texto, accion)
+    retornar gui_menu_item(ventana, nombre_menu, texto, accion)
+fin
+
+# ---- temporizadores ----
+funcion temporizador(ventana, milisegundos, accion, repetir = falso)
+    retornar gui_temporizador(ventana, milisegundos, accion, repetir)
+fin
+
+funcion detener_temporizador(ventana, clave)
+    retornar gui_temporizador_cancelar(ventana, clave)
+fin
+
+# ---- dibujo ----
+funcion limpiar(tela_control)
+    retornar gui_lienzo_limpiar(tela_control)
+fin
+
+funcion linea(tela_control, x1, y1, x2, y2, color = "negro", ancho = 1)
+    retornar gui_dibujar_linea(tela_control, x1, y1, x2, y2, color_de(color), ancho)
+fin
+
+funcion rectangulo(tela_control, x1, y1, x2, y2, relleno = nulo, borde = "negro", ancho = 1)
+    variable relleno_final = nulo
+    si relleno != nulo
+        relleno_final = color_de(relleno)
+    fin
+    retornar gui_dibujar_rectangulo(tela_control, x1, y1, x2, y2, relleno_final,
+                                    color_de(borde), ancho)
+fin
+
+funcion ovalo(tela_control, x1, y1, x2, y2, relleno = nulo, borde = "negro", ancho = 1)
+    variable relleno_final = nulo
+    si relleno != nulo
+        relleno_final = color_de(relleno)
+    fin
+    retornar gui_dibujar_ovalo(tela_control, x1, y1, x2, y2, relleno_final,
+                               color_de(borde), ancho)
+fin
+
+funcion punto(tela_control, x, y, color = "negro", radio = 3)
+    retornar gui_dibujar_punto(tela_control, x, y, color_de(color), radio)
+fin
+
+funcion arco(tela_control, x1, y1, x2, y2, inicio = 0, grados = 90,
+             relleno = nulo, borde = "negro", ancho = 1)
+    variable relleno_final = nulo
+    si relleno != nulo
+        relleno_final = color_de(relleno)
+    fin
+    retornar gui_dibujar_arco(tela_control, x1, y1, x2, y2, inicio, grados,
+                              relleno_final, color_de(borde), ancho)
+fin
+
+funcion texto_tela(tela_control, x, y, contenido, color = "negro", tamano = 12)
+    retornar gui_dibujar_texto(tela_control, x, y, contenido, color_de(color), tamano)
+fin
+
+funcion imagen_tela(tela_control, ruta, x = 0, y = 0)
+    retornar gui_dibujar_imagen(tela_control, ruta, x, y)
+fin
+
+# ---- eventos y posicionamiento exacto ----
+funcion evento(tela_control, nombre, accion)
+    retornar gui_canvas_evento(tela_control, nombre, accion)
+fin
+
+funcion doble_clic(tela_control, accion)
+    retornar gui_canvas_evento(tela_control, "doble_clic", accion)
+fin
+
+funcion arrastrar(tela_control, accion)
+    retornar gui_canvas_evento(tela_control, "arrastrar", accion)
+fin
+
+funcion soltar(tela_control, accion)
+    retornar gui_canvas_evento(tela_control, "soltar", accion)
+fin
+
+funcion tecla(ventana, nombre, accion)
+    retornar gui_tecla(ventana, nombre, accion)
+fin
+
+funcion colocar(control, x, y)
+    retornar gui_colocar(control, x, y)
+fin
+
+funcion dimensionar(control, ancho, alto)
+    retornar gui_colocar(control, ancho=ancho, alto=alto)
+fin

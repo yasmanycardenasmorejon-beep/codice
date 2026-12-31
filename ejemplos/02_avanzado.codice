@@ -1,0 +1,91 @@
+# Pruebas avanzadas: clases, herencia, excepciones, metodos y mas
+
+clase Punto
+    variable sistema = "cartesiano"
+
+    funcion inicializar(x, y)
+        esto.x = x
+        esto.y = y
+    fin
+
+    funcion suma(p)
+        retornar crear Punto(esto.x + p.x, esto.y + p.y)
+    fin
+
+    funcion descripcion()
+        retornar "Punto en ({esto.x}, {esto.y})"
+    fin
+fin
+
+variable a = crear Punto(1, 2)
+variable b = crear Punto(3, 4)
+imprimir(a.descripcion())
+imprimir(a.suma(b).descripcion())
+
+clase Punto3D hereda Punto
+    funcion inicializar(x, y, z)
+        esto.x = x
+        esto.y = y
+        esto.z = z
+    fin
+
+    funcion descripcion()
+        retornar "Punto3D en ({esto.x}, {esto.y}, {esto.z})"
+    fin
+fin
+
+variable c = crear Punto3D(1, 2, 3)
+imprimir(c.descripcion())
+
+# Excepciones
+intentar
+    variable x = 10 / 0
+atrapar e
+    imprimir("Error atrapado:", e["mensaje"])
+fin
+
+intentar
+    lanzar("Fallo controlado")
+atrapar mensaje
+    imprimir("Lanzado:", mensaje)
+finalmente
+    imprimir("Esto siempre se ejecuta")
+fin
+
+# Ciclo mientras
+variable n = 5
+mientras n > 0
+    escribir(n, " ")
+    n = n - 1
+fin
+escribir("\n")
+
+# Metodos de lista
+funcion doble(x)
+    retornar x * 2
+fin
+funcion es_par(x)
+    retornar x mod 2 == 0
+fin
+funcion sumar_todo(a, b)
+    retornar a + b
+fin
+
+variable nums = [1, 2, 3, 4, 5, 6]
+imprimir(nums.mapear(doble))
+imprimir(nums.filtrar(es_par))
+imprimir(nums.reducir(sumar_todo))
+imprimir(nums.contar(es_par))
+imprimir(nums.ordenar_por(doble))
+imprimir(nums.rebanar(1, 4))
+imprimir("hola mundo".mayusculas())
+imprimir("hola".repetir(3))
+imprimir("  limpio  ".quitar_espacios())
+imprimir(3 ^ 4)
+imprimir(17 div 5, " residuo ", 17 mod 5)
+
+# Diccionarios y texto
+variable datos = {"nombre": "Codice", "version": 1}
+imprimir(datos.claves())
+imprimir(datos.tiene("nombre"))
+imprimir("El lenguaje {datos["nombre"]} version {datos["version"]}")

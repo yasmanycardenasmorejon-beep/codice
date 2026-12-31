@@ -1,0 +1,4 @@
+
+rep = informe("Reporte de Ventas")
+imprimir("Reporte creado:", rep)
+imprimir("Título:", rep.titulo())

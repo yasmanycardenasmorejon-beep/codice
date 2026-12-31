@@ -1,0 +1,4 @@
+
+imprimir("Texto simple")
+imprimir("Con valores:", 1, 2, 3)
+imprimir("Con formato:", texto(42), "es el numero")

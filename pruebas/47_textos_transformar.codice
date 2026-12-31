@@ -1,0 +1,6 @@
+
+s = "  Hola Mundo  "
+imprimir("Sin espacios:", s)
+imprimir("Con limpieza:", limpiar(s))
+imprimir("Mayusculas:", mayusculas(s))
+imprimir("Minusculas:", minusculas(s))

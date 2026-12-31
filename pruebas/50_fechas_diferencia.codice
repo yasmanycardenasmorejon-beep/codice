@@ -1,0 +1,5 @@
+
+hoy = fecha_actual()
+mañana = fecha_actual()
+mañana = fecha_actual()  # Simulamos que pasó un día
+imprimir("Diferencia:", diferencia(hoy, mañana))

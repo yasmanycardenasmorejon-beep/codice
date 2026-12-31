@@ -1,0 +1,118 @@
+# Biblioteca de reportes en PDF para Codice
+# Se usa con:  importar "reportes_pdf" como reportes
+
+funcion nuevo(ruta, titulo = "", pagina = "carta")
+    retornar crear_reporte(ruta, titulo, pagina)
+fin
+
+funcion titulo(reporte, texto)
+    reporte.titulo(texto)
+    retornar reporte
+fin
+
+funcion subtitulo(reporte, texto)
+    reporte.subtitulo(texto)
+    retornar reporte
+fin
+
+funcion encabezado(reporte, texto)
+    reporte.encabezado(texto)
+    retornar reporte
+fin
+
+funcion parrafo(reporte, texto)
+    reporte.parrafo(texto)
+    retornar reporte
+fin
+
+funcion nota(reporte, texto)
+    reporte.nota(texto)
+    retornar reporte
+fin
+
+funcion linea(reporte)
+    reporte.linea()
+    retornar reporte
+fin
+
+funcion espacio(reporte, n = 6)
+    reporte.espacio(n)
+    retornar reporte
+fin
+
+funcion saltar(reporte)
+    reporte.saltar_pagina()
+    retornar reporte
+fin
+
+funcion tabla(reporte, filas, anchos = nulo)
+    reporte.tabla(filas, anchos)
+    retornar reporte
+fin
+
+funcion tabla_encabezado(reporte, encabezado, filas, anchos = nulo)
+    variable todas = [encabezado]
+    para cada fila en filas
+        todas.agregar(fila)
+    fin
+    reporte.tabla(todas, anchos)
+    retornar reporte
+fin
+
+funcion imagen(reporte, ruta, ancho = nulo, alto = nulo)
+    reporte.imagen(ruta, ancho, alto)
+    retornar reporte
+fin
+
+funcion lista(reporte, elementos)
+    reporte.lista(elementos)
+    retornar reporte
+fin
+
+funcion barras(reporte, categorias, valores, titulo = "")
+    reporte.grafica_barras(categorias, valores, titulo)
+    retornar reporte
+fin
+
+funcion lineas(reporte, categorias, valores, titulo = "")
+    reporte.grafica_lineas(categorias, valores, titulo)
+    retornar reporte
+fin
+
+funcion pastel(reporte, categorias, valores, titulo = "")
+    reporte.grafica_pastel(categorias, valores, titulo)
+    retornar reporte
+fin
+
+funcion guardar(reporte)
+    retornar reporte.guardar()
+fin
+
+funcion reporte_tabla(ruta, titulo, encabezado, filas, anchos = nulo)
+    variable reporte = nuevo(ruta, titulo)
+    reporte.titulo(titulo)
+    reporte.linea()
+    reporte.tabla([encabezado] + filas, anchos)
+    reporte.guardar()
+    retornar ruta
+fin
+
+funcion reporte_texto(ruta, titulo, parrafos)
+    variable reporte = nuevo(ruta, titulo)
+    reporte.titulo(titulo)
+    reporte.linea()
+    para cada parrafo en parrafos
+        reporte.parrafo(parrafo)
+    fin
+    reporte.guardar()
+    retornar ruta
+fin
+
+# Utilidad: convertir los encabezados de la base de datos en texto
+funcion encabezados_de(fila)
+    retornar fila.claves()
+fin
+
+funcion filas_de(consulta)
+    retornar consulta
+fin

@@ -1,0 +1,229 @@
+# Libreria de listas para Codice
+# Se usa con:  importar "listas" como listas
+
+funcion mapear(lista, funcion_)
+    retornar lista.mapear(funcion_)
+fin
+
+funcion filtrar(lista, funcion_)
+    retornar lista.filtrar(funcion_)
+fin
+
+funcion reducir(lista, funcion_, inicial = nulo)
+    si inicial == nulo
+        retornar lista.reducir(funcion_)
+    fin
+    retornar lista.reducir(funcion_, inicial)
+fin
+
+funcion ordenar(lista)
+    variable copia = lista.copiar()
+    copia.ordenar()
+    retornar copia
+fin
+
+funcion ordenar_por(lista, funcion_)
+    retornar lista.ordenar_por(funcion_)
+fin
+
+funcion unir(lista, separador = "")
+    retornar lista.unir(separador)
+fin
+
+funcion aplanar(listas)
+    variable resultado = []
+    para cada grupo en listas
+        para cada elemento en grupo
+            resultado.agregar(elemento)
+        fin
+    fin
+    retornar resultado
+fin
+
+funcion sin_repetidos(lista)
+    retornar lista.sin_repetidos()
+fin
+
+funcion contiene(lista, elemento)
+    retornar elemento en lista
+fin
+
+funcion indice(lista, elemento)
+    retornar lista.indice(elemento)
+fin
+
+funcion maximo(lista)
+    si longitud(lista) == 0
+        retornar nulo
+    fin
+    variable mayor = lista[0]
+    para cada x en lista
+        si x > mayor
+            mayor = x
+        fin
+    fin
+    retornar mayor
+fin
+
+funcion minimo(lista)
+    si longitud(lista) == 0
+        retornar nulo
+    fin
+    variable menor = lista[0]
+    para cada x en lista
+        si x < menor
+            menor = x
+        fin
+    fin
+    retornar menor
+fin
+
+funcion suma(lista)
+    variable total = 0
+    para cada x en lista
+        total = total + x
+    fin
+    retornar total
+fin
+
+funcion producto(lista)
+    variable total = 1
+    para cada x en lista
+        total = total * x
+    fin
+    retornar total
+fin
+
+funcion grupos(lista, n)
+    variable resultado = []
+    variable actual = []
+    para cada x en lista
+        actual.agregar(x)
+        si longitud(actual) == n
+            resultado.agregar(actual)
+            actual = []
+        fin
+    fin
+    si longitud(actual) > 0
+        resultado.agregar(actual)
+    fin
+    retornar resultado
+fin
+
+funcion particiones(lista, n)
+    variable total = longitud(lista)
+    si n <= 0
+        retornar [lista]
+    fin
+    variable base = total div n
+    variable sobrante = total mod n
+    variable resultado = []
+    variable posicion = 0
+    variable i = 0
+    mientras i < n
+        variable tamano = base
+        si i < sobrante
+            tamano = tamano + 1
+        fin
+        resultado.agregar(lista.rebanar(posicion, posicion + tamano))
+        posicion = posicion + tamano
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion mezclar(lista)
+    variable copia = lista.copiar()
+    copia.mezclar()
+    retornar copia
+fin
+
+funcion intercalar(a, b)
+    variable resultado = []
+    variable i = 0
+    mientras i < longitud(a) o i < longitud(b)
+        si i < longitud(a)
+            resultado.agregar(a[i])
+        fin
+        si i < longitud(b)
+            resultado.agregar(b[i])
+        fin
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion combinar_listas(a, b)
+    variable resultado = []
+    variable i = 0
+    mientras i < longitud(a) y i < longitud(b)
+        resultado.agregar([a[i], b[i]])
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion combinaciones(lista, k)
+    si k == 0
+        retornar [[]]
+    fin
+    si longitud(lista) < k
+        retornar []
+    fin
+    variable primera = lista[0]
+    variable resto = lista.rebanar(1)
+    variable con_ella = combinaciones(resto, k - 1)
+    variable sin_ella = combinaciones(resto, k)
+    variable resultado = sin_ella
+    para cada grupo en con_ella
+        variable nuevo = [primera]
+        nuevo = nuevo.concatenar(grupo)
+        resultado.agregar(nuevo)
+    fin
+    retornar resultado
+fin
+
+funcion permutaciones(lista)
+    si longitud(lista) <= 1
+        retornar [lista]
+    fin
+    variable resultado = []
+    variable i = 0
+    mientras i < longitud(lista)
+        variable actual = lista[i]
+        variable resto = lista.rebanar(0, i).concatenar(lista.rebanar(i + 1))
+        para cada grupo en permutaciones(resto)
+            variable nuevo = [actual]
+            nuevo = nuevo.concatenar(grupo)
+            resultado.agregar(nuevo)
+        fin
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion frecuencias(lista)
+    variable resultado = {}
+    para cada x en lista
+        si x en resultado
+            resultado[x] = resultado[x] + 1
+        sino
+            resultado[x] = 1
+        fin
+    fin
+    retornar resultado
+fin
+
+# Dimensiones y coordenadas de una lista (usadas por las pruebas de listas)
+
+funcion coordenadas(lista)
+    variable resultado = []
+    para cada i en rango(longitud(lista))
+        resultado.agregar(i)
+    fin
+    retornar resultado
+fin
+
+funcion dimensiones(lista)
+    retornar longitud(lista)
+fin

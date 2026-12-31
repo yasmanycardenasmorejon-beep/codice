@@ -1,0 +1,195 @@
+# Biblioteca de bases de datos (SQLite) para Codice
+# Se usa con:  importar "base_de_datos" como bd
+
+funcion conectar(ruta)
+    retornar sql_conectar(ruta)
+fin
+
+funcion en_memoria()
+    retornar sql_conectar(":memory:")
+fin
+
+funcion cerrar(conn)
+    retornar sql_cerrar(conn)
+fin
+
+funcion ejecutar_sql(conn, sql, parametros = [])
+    retornar sql_ejecutar(conn, sql, parametros)
+fin
+
+funcion consultar(conn, sql, parametros = [])
+    retornar sql_consultar(conn, sql, parametros)
+fin
+
+funcion ejecutar_varios(conn, sql, filas)
+    retornar sql_muchos(conn, sql, filas)
+fin
+
+funcion tablas(conn)
+    retornar sql_tablas(conn)
+fin
+
+funcion columnas(conn, tabla)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    retornar sql_columnas(conn, tabla)
+fin
+
+funcion ultimo_id(conn)
+    retornar sql_ultimo_id(conn)
+fin
+
+funcion filas_afectadas(conn)
+    retornar sql_filas_afectadas(conn)
+fin
+
+funcion existe_tabla(conn, tabla)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    retornar tabla en sql_tablas(conn)
+fin
+
+funcion crear_tabla(conn, tabla, columnas_def)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable partes = []
+    para cada campo en columnas_def.claves()
+        partes.agregar(campo + " " + columnas_def[campo])
+    fin
+    variable sql = "CREATE TABLE " + tabla + " (" + partes.unir(", ") + ")"
+    sql_ejecutar(conn, sql)
+    retornar nulo
+fin
+
+funcion insertar(conn, tabla, datos)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable campos = datos.claves()
+    variable marcadores = []
+    variable valores = []
+    para cada campo en campos
+        marcadores.agregar("?")
+        valores.agregar(datos[campo])
+    fin
+    variable sql = "INSERT INTO " + tabla + " (" + campos.unir(", ") + \
+        ") VALUES (" + marcadores.unir(", ") + ")"
+    sql_ejecutar(conn, sql, valores)
+    retornar sql_ultimo_id(conn)
+fin
+
+funcion insertar_varios(conn, tabla, registros)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable campos = registros[0].claves()
+    variable marcadores = []
+    para cada campo en campos
+        marcadores.agregar("?")
+    fin
+    variable sql = "INSERT INTO " + tabla + " (" + campos.unir(", ") + \
+        ") VALUES (" + marcadores.unir(", ") + ")"
+    variable filas = []
+    para cada registro en registros
+        variable fila = []
+        para cada campo en campos
+            fila.agregar(registro[campo])
+        fin
+        filas.agregar(fila)
+    fin
+    retornar sql_muchos(conn, sql, filas)
+fin
+
+funcion seleccionar(conn, tabla, donde = "", parametros = [])
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable sql = "SELECT * FROM " + tabla
+    si donde != ""
+        sql = sql + " WHERE " + donde
+    fin
+    retornar sql_consultar(conn, sql, parametros)
+fin
+
+funcion actualizar(conn, tabla, datos, donde, parametros = [])
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable campos = datos.claves()
+    variable asignaciones = []
+    variable valores = []
+    para cada campo en campos
+        asignaciones.agregar(campo + " = ?")
+        valores.agregar(datos[campo])
+    fin
+    variable sql = "UPDATE " + tabla + " SET " + asignaciones.unir(", ")
+    si donde != ""
+        sql = sql + " WHERE " + donde
+        para cada parametro en parametros
+            valores.agregar(parametro)
+        fin
+    fin
+    retornar sql_ejecutar(conn, sql, valores)
+fin
+
+funcion eliminar(conn, tabla, donde, parametros = [])
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable sql = "DELETE FROM " + tabla
+    si donde != ""
+        sql = sql + " WHERE " + donde
+    fin
+    retornar sql_ejecutar(conn, sql, parametros)
+fin
+
+funcion contar(conn, tabla)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable filas = sql_consultar(conn, "SELECT COUNT(*) AS n FROM " + tabla)
+    si longitud(filas) == 0
+        retornar 0
+    fin
+    retornar filas[0]["n"]
+fin
+
+funcion primero(conn, tabla)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    variable filas = sql_consultar(conn, "SELECT * FROM " + tabla + " LIMIT 1")
+    si longitud(filas) == 0
+        retornar nulo
+    fin
+    retornar filas[0]
+fin
+
+funcion transaccion(conn, accion)
+    sql_comenzar(conn)
+    intentar
+        accion()
+        sql_confirmar(conn)
+        retornar verdadero
+    atrapar error
+        sql_deshacer(conn)
+        retornar falso
+    fin
+fin
+
+funcion vaciar_tabla(conn, tabla)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    retornar sql_ejecutar(conn, "DELETE FROM " + tabla)
+fin
+
+funcion eliminar_tabla(conn, tabla)
+    si tabla == "" o tabla == nulo entonces
+        lanzar "Error en la base de datos: se requiere el nombre de una tabla real. Use bd.tablas(conn) para ver las disponibles."
+    fin
+    retornar sql_ejecutar(conn, "DROP TABLE IF EXISTS " + tabla)
+fin

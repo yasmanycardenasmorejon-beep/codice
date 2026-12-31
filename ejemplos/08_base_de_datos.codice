@@ -1,0 +1,59 @@
+# Base de datos SQLite con Codice
+# Ejecutar con:  codice 08_base_de_datos.codice
+
+importar "base_de_datos" como bd
+importar "textos" como textos
+
+variable archivo = ruta_actual() + "/inventario.db"
+variable conn = bd.conectar(archivo)
+
+si no bd.existe_tabla(conn, "productos")
+    bd.crear_tabla(conn, "productos", {
+        "id": "INTEGER PRIMARY KEY",
+        "nombre": "TEXT NOT NULL",
+        "cantidad": "INTEGER",
+        "precio": "REAL",
+    })
+    imprimir("Tabla 'productos' creada.")
+fin
+
+si bd.contar(conn, "productos") == 0
+    bd.insertar_varios(conn, "productos", [
+        {"nombre": "Cuaderno", "cantidad": 120, "precio": 45.5},
+        {"nombre": "Pluma", "cantidad": 300, "precio": 12.0},
+        {"nombre": "Lapiz", "cantidad": 250, "precio": 8.75},
+        {"nombre": "Marcador", "cantidad": 80, "precio": 22.0},
+    ])
+    imprimir("Productos de ejemplo insertados.")
+fin
+
+imprimir("")
+imprimir("=== Inventario ===")
+variable productos = bd.seleccionar(conn, "productos")
+para cada p en productos
+    escribir("[", texto(p["id"]), "] ")
+    escribir(textos.alinear_derecha(p["nombre"], 12), " ")
+    escribir(textos.alinear_derecha(texto(p["cantidad"]), 8), " ")
+    imprimir(textos.formatear_numero(p["precio"]))
+fin
+
+imprimir("")
+imprimir("Total de productos:", bd.contar(conn, "productos"))
+imprimir("Columnas:", bd.columnas(conn, "productos"))
+
+# Consulta con filtro
+imprimir("")
+imprimir("Productos con cantidad menor a 100:")
+variable pocos = bd.seleccionar(conn, "productos", "cantidad < ?", [100])
+para cada p en pocos
+    imprimir(" -", p["nombre"], p["cantidad"])
+fin
+
+# Actualizar y eliminar
+bd.actualizar(conn, "productos", {"precio": 10.0}, "nombre = ?", ["Lapiz"])
+variable lapiz = bd.seleccionar(conn, "productos", "nombre = ?", ["Lapiz"])
+imprimir("")
+imprimir("Lapiz actualizado:", lapiz[0]["nombre"], lapiz[0]["precio"])
+bd.cerrar(conn)
+imprimir("")
+imprimir("Base de datos guardada en:", archivo)

@@ -1,0 +1,19 @@
+
+variable edad = 18
+
+si edad >= 18
+    imprimir("Es mayor de edad")
+sino
+    imprimir("Es menor de edad")
+fin
+
+variable puntuacion = 85
+si puntuacion >= 90
+    imprimir("A")
+sino si puntuacion >= 80
+    imprimir("B")
+sino si puntuacion >= 70
+    imprimir("C")
+sino
+    imprimir("F")
+fin

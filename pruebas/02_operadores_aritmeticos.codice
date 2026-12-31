@@ -1,0 +1,16 @@
+
+variable a = 10
+variable b = 3
+variable suma = a + b
+variable resta = a - b
+variable mult = a * b
+variable div = a / b
+variable modulo = a % b
+variable potencia = a ^ b
+
+imprimir("Suma:", suma)
+imprimir("Resta:", resta)
+imprimir("Multi:", mult)
+imprimir("Division:", div)
+imprimir("Modulo:", modulo)
+imprimir("Potencia:", potencia)

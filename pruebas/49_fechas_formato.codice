@@ -1,0 +1,5 @@
+
+fecha = fecha_actual()
+imprimir("Formato completo:", fecha)
+imprimir("Solo fecha:", formato(fecha, "YYYY-MM-DD"))
+imprimir("Solo hora:", formato(fecha, "HH:MM:SS"))

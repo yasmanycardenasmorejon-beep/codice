@@ -1,0 +1,32 @@
+# Hola mundo y conceptos basicos del lenguaje Codice
+
+variable saludo = "Hola"
+imprimir(saludo + " mundo")
+
+variable numero = 42
+si numero > 10 y numero < 100
+    imprimir("intermedio")
+sino si numero >= 100
+    imprimir("grande")
+sino
+    imprimir("pequeno")
+fin
+
+funcion doble(n)
+    retornar n * 2
+fin
+imprimir("doble(21) =", doble(21))
+
+para i en rango(1, 6)
+    imprimir(i)
+fin
+
+variable lista = [1, 2, 3, 4, 5]
+para cada x en lista
+    escribir(x * 2, " ")
+fin
+escribir("\n")
+
+variable persona = {"nombre": "Ana", "edad": 30}
+imprimir(persona["nombre"], "tiene", persona["edad"])
+imprimir("El total es {numero + 8} pesos")

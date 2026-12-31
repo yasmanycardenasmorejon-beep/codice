@@ -1,0 +1,150 @@
+# Biblioteca de graficas para Codice
+# Se usa con:  importar "graficas" como graficas
+#
+# Puede dibujar en un reporte PDF o en una tela (lienzo) de escritorio.
+
+importar "escritorio" como escritorio
+
+variable paleta = ["azul", "naranja", "verde", "rojo", "morado",
+                   "cian", "dorado", "rosa", "marron", "turquesa"]
+
+# ==================================================================
+# Graficas en reportes PDF
+# ==================================================================
+
+funcion barras(reporte, categorias, valores, titulo = "")
+    reporte.grafica_barras(categorias, valores, titulo)
+    retornar reporte
+fin
+
+funcion lineas(reporte, categorias, valores, titulo = "")
+    reporte.grafica_lineas(categorias, valores, titulo)
+    retornar reporte
+fin
+
+funcion pastel(reporte, categorias, valores, titulo = "")
+    reporte.grafica_pastel(categorias, valores, titulo)
+    retornar reporte
+fin
+
+# ==================================================================
+# Graficas en una tela (lienzo) de escritorio
+# ==================================================================
+
+funcion barras_tela(tela, categorias, valores, ancho, alto, margen = 30, color = "azul")
+    escritorio.limpiar(tela)
+    variable n = longitud(valores)
+    si n == 0
+        retornar falso
+    fin
+    variable maximo_valor = maximo(valores)
+    variable area = ancho - 2 * margen
+    variable ancho_barra = area / n
+    variable color_barras = escritorio.color_de(color)
+
+    escritorio.linea(tela, margen, margen, margen, alto - margen, "negro", 1)
+    escritorio.linea(tela, margen, alto - margen, ancho - margen, alto - margen, "negro", 1)
+
+    variable i = 0
+    mientras i < n
+        variable x = margen + i * ancho_barra
+        variable h = 0
+        si maximo_valor != 0
+            h = (valores[i] / maximo_valor) * (alto - 2 * margen)
+        fin
+        escritorio.rectangulo(tela, x, alto - margen - h, x + ancho_barra - 3,
+                               alto - margen, color_barras, "negro", 1)
+        si i < longitud(categorias)
+            escritorio.texto(tela, x + 2, alto - margen + 4, categorias[i], "negro", 8)
+        fin
+        escritorio.texto(tela, x + 2, alto - margen - h - 10, texto(valores[i]), "negro", 8)
+        i = i + 1
+    fin
+    retornar verdadero
+fin
+
+funcion lineas_tela(tela, categorias, valores, ancho, alto, margen = 30, color = "rojo")
+    escritorio.limpiar(tela)
+    variable n = longitud(valores)
+    si n == 0
+        retornar falso
+    fin
+    variable maximo_valor = maximo(valores)
+    variable minimo_valor = minimo(valores)
+    variable rango = maximo_valor - minimo_valor
+    si rango == 0
+        rango = 1
+    fin
+    variable area = ancho - 2 * margen
+    variable paso = area / (n - 1)
+    si n <= 1
+        paso = area
+    fin
+    variable puntos = []
+    variable i = 0
+    mientras i < n
+        variable x = margen + i * paso
+        variable y = alto - margen - ((valores[i] - minimo_valor) / rango) * (alto - 2 * margen)
+        puntos.agregar([x, y])
+        i = i + 1
+    fin
+    variable color_linea = escritorio.color_de(color)
+    i = 0
+    mientras i < n - 1
+        escritorio.linea(tela, puntos[i][0], puntos[i][1], puntos[i + 1][0],
+                         puntos[i + 1][1], color_linea, 2)
+        i = i + 1
+    fin
+    i = 0
+    mientras i < n
+        escritorio.punto(tela, puntos[i][0], puntos[i][1], color_linea, 4)
+        si i < longitud(categorias)
+            escritorio.texto(tela, puntos[i][0] - 8, alto - margen + 4,
+                             categorias[i], "negro", 8)
+        fin
+        i = i + 1
+    fin
+    retornar verdadero
+fin
+
+funcion pastel_tela(tela, categorias, valores, centro_x, centro_y, radio, colores = nulo)
+    escritorio.limpiar(tela)
+    variable total = suma(valores)
+    si total == 0
+        retornar falso
+    fin
+    variable angulo = 0
+    variable i = 0
+    mientras i < longitud(valores)
+        variable grados = valores[i] / total * 360
+        variable color = ""
+        si colores != nulo y i < longitud(colores)
+            color = colores[i]
+        sino
+            color = paleta[i mod longitud(paleta)]
+        fin
+        escritorio.arco(tela, centro_x - radio, centro_y - radio,
+                        centro_x + radio, centro_y + radio, angulo, grados,
+                        escritorio.color_de(color), "negro", 1)
+        angulo = angulo + grados
+        i = i + 1
+    fin
+    # leyenda
+    variable x_leyenda = centro_x + radio + 20
+    variable y_leyenda = centro_y - radio
+    i = 0
+    mientras i < longitud(categorias)
+        variable color = ""
+        si colores != nulo y i < longitud(colores)
+            color = colores[i]
+        sino
+            color = paleta[i mod longitud(paleta)]
+        fin
+        escritorio.rectangulo(tela, x_leyenda, y_leyenda, x_leyenda + 12,
+                               y_leyenda + 12, escritorio.color_de(color), "negro", 1)
+        escritorio.texto(tela, x_leyenda + 18, y_leyenda + 2, categorias[i], "negro", 9)
+        y_leyenda = y_leyenda + 18
+        i = i + 1
+    fin
+    retornar verdadero
+fin

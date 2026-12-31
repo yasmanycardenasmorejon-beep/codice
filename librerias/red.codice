@@ -1,0 +1,14 @@
+# Biblioteca de red (HTTP) para Codice
+# Se usa con:  importar "red" como red
+
+funcion obtener(url)
+    retornar red_obtener(url)
+fin
+
+funcion descargar(url, ruta)
+    retornar red_descargar(url, ruta)
+fin
+
+funcion json(url)
+    retornar red_json(url)
+fin

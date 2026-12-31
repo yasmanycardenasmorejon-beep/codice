@@ -1,0 +1,59 @@
+# Registro de gastos con archivos y JSON
+
+importar "archivos" como archivos
+importar "datos_json" como datos_json
+importar "textos" como textos
+
+variable ruta = archivos.combinar(archivos.carpeta_actual(), "mis_gastos.json")
+
+funcion cargar()
+    si archivos.existe(ruta)
+        retornar datos_json.cargar(ruta)
+    fin
+    retornar {"gastos": [], "total": 0}
+fin
+
+funcion guardar(datos)
+    datos_json.guardar(ruta, datos)
+fin
+
+funcion mostrar(datos)
+    imprimir("")
+    imprimir("===== MIS GASTOS =====")
+    si longitud(datos["gastos"]) == 0
+        imprimir("Aun no hay gastos registrados.")
+    fin
+    variable i = 0
+    mientras i < longitud(datos["gastos"])
+        variable g = datos["gastos"][i]
+        escribir("[", texto(i + 1), "] ")
+        escribir(textos.alinear_derecha(g["fecha"], 12), " ")
+        escribir(textos.alinear_derecha(g["categoria"], 14), " ")
+        imprimir(textos.formatear_numero(g["monto"]))
+        i = i + 1
+    fin
+    imprimir("----------------------")
+    imprimir("Total:", textos.formatear_numero(datos["total"]))
+fin
+
+variable datos = cargar()
+mostrar(datos)
+
+variable seguir = "s"
+mientras seguir == "s"
+    imprimir("")
+    variable concepto = leer("Nuevo gasto (concepto): ")
+    variable monto = numero(leer("Monto: "))
+    variable categoria = leer("Categoria: ")
+    variable fecha = leer("Fecha (AAAA-MM-DD): ")
+    datos["gastos"].agregar({"concepto": concepto, "monto": monto,
+                             "categoria": categoria, "fecha": fecha})
+    datos["total"] = datos["total"] + monto
+    guardar(datos)
+    imprimir("Gasto guardado.")
+    seguir = leer("¿Agregar otro? (s/n): ")
+fin
+
+mostrar(datos)
+imprimir("")
+imprimir("Archivo guardado en:", ruta)

@@ -1,0 +1,7 @@
+
+rep = informe("Reporte de Texto")
+parrafo("Este es el primer párrafo del reporte.")
+parrafo("Este es el segundo párrafo con más texto para ver cómo se ve en la página.")
+
+guardar_informe(rep, "reporte_parrafos.pdf")
+imprimir("Reporte de parrafos guardado")

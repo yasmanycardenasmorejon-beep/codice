@@ -1,0 +1,42 @@
+# Aplicacion de escritorio con Codice
+# Ejecutar con:  codice 07_app_escritorio.codice
+
+importar "escritorio" como esc
+
+variable app = esc.aplicacion("Mi primera app", 540, 440)
+esc.etiqueta(app, "Registro de clientes")
+esc.etiqueta(app, "Nombre:")
+variable campo_nombre = esc.campo(app)
+esc.etiqueta(app, "Ciudad:")
+variable campo_ciudad = esc.campo(app)
+
+variable lista_clientes = esc.lista(app, [])
+
+funcion agregar()
+    variable nombre = esc.texto_de(campo_nombre)
+    variable ciudad = esc.texto_de(campo_ciudad)
+    si nombre == ""
+        esc.aviso("Aviso", "Escribe un nombre")
+        retornar nulo
+    fin
+    variable clientes = esc.elementos(lista_clientes)
+    clientes.agregar(nombre + " - " + ciudad)
+    esc.establecer_lista(lista_clientes, clientes)
+    esc.establecer(campo_nombre, "")
+    esc.establecer(campo_ciudad, "")
+    esc.mensaje("Listo", "Se agrego a " + nombre)
+fin
+
+funcion saludar()
+    esc.mensaje("Saludo", "Hola desde Codice")
+fin
+
+esc.boton(app, "Agregar", agregar)
+esc.boton(app, "Saludar", saludar)
+
+esc.etiqueta(app, "Tema:")
+esc.desplegable(app, ["Claro", "Oscuro"])
+
+esc.etiqueta(app, "Nota: las aplicaciones de escritorio se ejecutan desde la terminal.")
+
+esc.ejecutar(app)

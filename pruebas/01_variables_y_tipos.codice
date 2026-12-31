@@ -1,0 +1,8 @@
+# Prueba de variables y tipos basicos
+variable a = 42
+variable b = 3.14
+variable c = "Hola Mundo"
+
+imprimir("Entero: ", a)
+imprimir("Real: ", b)
+imprimir("Texto: ", c)

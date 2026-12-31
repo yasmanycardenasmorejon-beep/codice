@@ -1,0 +1,5 @@
+
+t = tabla(["nombre", "edad", "ciudad"])
+imprimir("Tabla creada:", t)
+imprimir("Tamaño:", t.tamaño())
+imprimir("Columnas:", t.columnas())

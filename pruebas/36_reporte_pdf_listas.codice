@@ -1,0 +1,7 @@
+
+rep = informe("Reporte de Listado")
+listado(["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"])
+imprimir("Listado creado")
+
+guardar_informe(rep, "reporte_listas.pdf")
+imprimir("Reporte de listas guardado")

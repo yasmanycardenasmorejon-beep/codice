@@ -1,0 +1,4 @@
+
+imprimir("Assert 1+1==2:", assert(1 + 1 == 2))
+imprimir("Assert 2+2==4:", assert(2 + 2 == 4))
+imprimir("Assert 3*3==9:", assert(3 * 3 == 9))

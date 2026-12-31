@@ -1,0 +1,43 @@
+# Reporte en PDF con graficas
+# Ejecutar con:  codice 09_reporte_pdf.codice
+
+importar "reportes_pdf" como rep
+importar "graficas" como graf
+importar "textos" como textos
+
+variable ruta = ruta_actual() + "/reporte_ventas.pdf"
+variable reporte = rep.nuevo(ruta, "Reporte de ventas")
+
+reporte.titulo("Reporte de ventas")
+reporte.subtitulo("Agencia Central - Noviembre 2026")
+reporte.linea()
+reporte.parrafo("Este reporte resume las ventas del mes por producto y por dia.")
+
+reporte.encabezado("Ventas por producto")
+variable encabezado = ["Producto", "Cantidad", "Precio", "Total"]
+variable filas = [
+    ["Cuaderno", 120, "$45.50", "$5,460.00"],
+    ["Pluma", 300, "$12.00", "$3,600.00"],
+    ["Lapiz", 250, "$10.00", "$2,500.00"],
+    ["Marcador", 80, "$22.00", "$1,760.00"],
+]
+rep.tabla_encabezado(reporte, encabezado, filas)
+
+reporte.encabezado("Ventas por dia")
+graf.barras(reporte, ["Lun", "Mar", "Mie", "Jue", "Vie"], [1200, 1800, 1500, 2100, 2400],
+            "Ventas diarias")
+
+reporte.saltar()
+reporte.encabezado("Participacion por producto")
+graf.pastel(reporte, ["Cuaderno", "Pluma", "Lapiz", "Marcador"], [5460, 3600, 2500, 1760],
+            "Participacion")
+
+reporte.saltar()
+reporte.encabezado("Tendencia semanal")
+graf.lineas(reporte, ["Sem 1", "Sem 2", "Sem 3", "Sem 4"], [6800, 7500, 8200, 9000],
+             "Evolucion mensual")
+
+reporte.nota("Generado con el lenguaje Codice.")
+reporte.guardar()
+
+imprimir("Reporte generado en:", ruta)

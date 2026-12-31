@@ -1,0 +1,7 @@
+
+variable numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+imprimir("Tamanho:", tamanio(numeros))
+imprimir("Orden:", ordenar(numeros))
+imprimir("Invertir:", invertir(numeros))
+imprimir("Buscar 5:", buscar(numeros, 5))
+imprimir("Eliminar 5:", eliminar(numeros, 5))

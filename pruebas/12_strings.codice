@@ -1,0 +1,11 @@
+
+s1 = "Hola"
+s2 = "Mundo"
+s3 = s1 + " " + s2
+imprimir("Concatenacion:", s3)
+imprimir("Longitud:", longitud(s3))
+imprimir("Mayusculas:", mayusculas(s3))
+imprimir("Minusculas:", minusculas(s3))
+imprimir("Posicion 0:", posicion(s3, 0))
+imprimir("Subcadena:", substring(s3, 0, 4))
+imprimir("Dividir:", dividir(s3, " "))

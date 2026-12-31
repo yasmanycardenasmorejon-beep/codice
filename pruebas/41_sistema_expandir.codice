@@ -1,0 +1,7 @@
+
+# Expandir una ruta
+ruta = expandir("pruebas_sistema")
+imprimir("Ruta expandida:", ruta)
+
+ruta2 = expandir("C:/Users/YazLyz/codice_lenguaje")
+imprimir("Ruta 2:", ruta2)

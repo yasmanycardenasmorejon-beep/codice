@@ -1,0 +1,168 @@
+# Libreria de matematicas para Codice
+# Se usa con:  importar "matematicas" como mates
+
+variable pi = 3.14159265358979323846
+variable e = 2.71828182845904523536
+
+funcion cuadrado(x)
+    retornar x * x
+fin
+
+funcion cubo(x)
+    retornar x * x * x
+fin
+
+funcion elevado(base, exponente)
+    retornar base ^ exponente
+fin
+
+funcion es_par(x)
+    retornar x mod 2 == 0
+fin
+
+funcion es_impar(x)
+    retornar x mod 2 != 0
+fin
+
+funcion signo(x)
+    si x > 0
+        retornar 1
+    sino si x < 0
+        retornar -1
+    sino
+        retornar 0
+    fin
+fin
+
+funcion truncar(x)
+    retornar entero(x)
+fin
+
+funcion factorial(n)
+    variable resultado = 1
+    variable i = 2
+    mientras i <= n
+        resultado = resultado * i
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion es_primo(n)
+    si n < 2
+        retornar falso
+    fin
+    si n == 2
+        retornar verdadero
+    fin
+    si n mod 2 == 0
+        retornar falso
+    fin
+    variable i = 3
+    mientras i * i <= n
+        si n mod i == 0
+            retornar falso
+        fin
+        i = i + 2
+    fin
+    retornar verdadero
+fin
+
+funcion primos_hasta(n)
+    variable lista = []
+    variable i = 2
+    mientras i <= n
+        si es_primo(i)
+            lista.agregar(i)
+        fin
+        i = i + 1
+    fin
+    retornar lista
+fin
+
+funcion mcd(a, b)
+    variable x = absoluto(a)
+    variable y = absoluto(b)
+    mientras y != 0
+        variable temporal = y
+        y = x mod y
+        x = temporal
+    fin
+    retornar x
+fin
+
+funcion mcm(a, b)
+    si a == 0 o b == 0
+        retornar 0
+    fin
+    retornar absoluto(a * b) div mcd(a, b)
+fin
+
+funcion fibonacci(n)
+    variable a = 0
+    variable b = 1
+    variable i = 0
+    mientras i < n
+        variable temporal = a + b
+        a = b
+        b = temporal
+        i = i + 1
+    fin
+    retornar a
+fin
+
+funcion promedio(valores)
+    variable total = 0
+    para cada x en valores
+        total = total + x
+    fin
+    si longitud(valores) == 0
+        retornar 0
+    fin
+    retornar total / longitud(valores)
+fin
+
+funcion varianza(valores)
+    variable media = promedio(valores)
+    variable suma = 0
+    para cada x en valores
+        suma = suma + (x - media) ^ 2
+    fin
+    si longitud(valores) == 0
+        retornar 0
+    fin
+    retornar suma / longitud(valores)
+fin
+
+funcion desviacion(valores)
+    retornar raiz(varianza(valores))
+fin
+
+funcion combinatorio(n, k)
+    si k < 0 o k > n
+        retornar 0
+    fin
+    retornar factorial(n) div (factorial(k) * factorial(n - k))
+fin
+
+funcion permutacion(n)
+    retornar factorial(n)
+fin
+
+funcion grados_a_radianes(grados)
+    retornar grados * pi / 180
+fin
+
+funcion radianes_a_grados(radianes)
+    retornar radianes * 180 / pi
+fin
+
+funcion limite(valor, minimo, maximo)
+    si valor < minimo
+        retornar minimo
+    fin
+    si valor > maximo
+        retornar maximo
+    fin
+    retornar valor
+fin

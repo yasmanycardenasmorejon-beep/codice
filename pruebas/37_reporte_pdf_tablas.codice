@@ -1,0 +1,12 @@
+rep = informe("Reporte de Tabla")
+
+datos = [
+    ["Producto", "Precio", "Cantidad"],
+    ["Manzana", 1.5, 10],
+    ["Platano", 0.8, 20],
+    ["Naranja", 1.2, 15],
+]
+tabla(rep, datos)
+
+guardar_informe(rep, "reporte_tablas.pdf")
+imprimir("Reporte de tablas guardado")

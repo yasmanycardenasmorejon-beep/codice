@@ -1,0 +1,12 @@
+
+g = grafica("Evolucion de Ventas")
+g.titulo("Ventas del Año")
+g.tipo_trazado("linea")
+g.etiqueta_x("Mes")
+g.etiqueta_y("Euros")
+g.serie("Ventas", [100, 200, 150, 300, 250, 400])
+
+imprimir("Datos agregados:", g.datos())
+imprimir("Guardando...")
+guardar_grafica("evolucion_ventas.png")
+imprimir("Grafica guardada")

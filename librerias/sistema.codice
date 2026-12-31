@@ -1,0 +1,82 @@
+# Libreria de sistema para Codice
+# Se usa con:  importar "sistema" como sistema
+
+funcion sistema()
+    retornar plataforma()
+fin
+
+funcion directorio_actual()
+    retornar ruta_actual()
+fin
+
+funcion ruta_script()
+    retornar ruta_base()
+fin
+
+funcion argumentos_programa()
+    retornar argumentos_programa_nativo()
+fin
+
+funcion variable_entorno(nombre)
+    retornar obtener_variable_entorno(nombre)
+fin
+
+funcion variables_entorno()
+    retornar _variables_entorno_nativa()
+fin
+
+funcion correr(comando)
+    retornar ejecutar(comando)
+fin
+
+funcion limpiar()
+    limpiar_pantalla()
+    retornar nulo
+fin
+
+funcion pausar(mensaje = "Presione Enter para continuar...")
+    leer(mensaje)
+    retornar nulo
+fin
+
+funcion version_codice()
+    retornar "1.0.0"
+fin
+funcion info_sistema()
+    variable salida = "Plataforma: " + plataforma() + "\n"
+    salida = salida + "Directorio actual: " + directorio_actual() + "\n"
+    salida = salida + "Script: " + ruta_script() + "\n"
+    salida = salida + "Ejecutable: " + ruta_ejecutable() + "\n"
+    retornar salida
+fin
+
+funcion ruta_absoluta(ruta)
+    retornar ruta_completa(ruta)
+fin
+
+funcion carpeta_padre_de(ruta)
+    retornar carpeta_padre(ruta)
+fin
+
+funcion nombre_de(ruta)
+    retornar nombre_archivo(ruta)
+fin
+
+funcion extension_de(ruta)
+    retornar extension_archivo(ruta)
+fin
+
+funcion unir_rutas(a, b)
+    retornar combinar_ruta(a, b)
+fin
+
+funcion tamano_de(ruta)
+    retornar tamano_archivo(ruta)
+fin
+
+funcion existe_ruta(ruta)
+    si existe_archivo(ruta)
+        retornar verdadero
+    fin
+    retornar es_carpeta(ruta)
+fin

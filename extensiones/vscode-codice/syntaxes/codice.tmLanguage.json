@@ -1,0 +1,84 @@
+{
+  "name": "Codice",
+  "scopeName": "source.codice",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.codice",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.codice",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.codice",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.codice",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.codice",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "meta.function.codice",
+      "match": "\\b(funcion)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.codice"
+        },
+        "2": {
+          "name": "entity.name.function.codice"
+        }
+      }
+    },
+    {
+      "name": "meta.class.codice",
+      "match": "\\b(clase)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.codice"
+        },
+        "2": {
+          "name": "entity.name.type.class.codice"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.codice",
+      "match": "\\b(si|sino|mientras|para|cada|en|fin|retornar|romper|continuar|intentar|atrapar|finalmente|lanzar|importar|como|hereda|crear)\\b"
+    },
+    {
+      "name": "storage.type.codice",
+      "match": "\\b(variable|funcion|clase)\\b"
+    },
+    {
+      "name": "constant.language.codice",
+      "match": "\\b(verdadero|falso|nulo|true|false|null)\\b"
+    },
+    {
+      "name": "keyword.operator.word.codice",
+      "match": "\\b(y|tambien|o|no|entonces|tampoco|todo|div|mod)\\b"
+    },
+    {
+      "name": "constant.numeric.codice",
+      "match": "\\b(?:0[xX][0-9a-fA-F]+|(?:[0-9]+\\.[0-9]*|\\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?)\\b"
+    },
+    {
+      "name": "keyword.operator.codice",
+      "match": "==|!=|<=|>=|//|[+*/%^=<>!-]"
+    },
+    {
+      "name": "support.function.builtin.codice",
+      "match": "\\b(imprimir|leer|longitud|texto|numero|entero|tipo|rango|lista|diccionario|agregar|quitar|quitar_en|combinar|ruta_actual|cambiar_carpeta|listar_carpeta|buscar_archivos|leer_archivo|escribir_archivo|existe_archivo|crear_carpeta|eliminar_archivo|copiar_archivo|mover_archivo|plataforma|argumentos|hash|str_pad|str_join|str_split|red_obtener|red_descargar|red_json|comprimir|descomprimir|listar_zip|json_codificar|json_decodificar)\\b"
+    }
+  ]
+}

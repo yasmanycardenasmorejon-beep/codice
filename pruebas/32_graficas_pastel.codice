@@ -1,0 +1,13 @@
+
+g = grafica("Composicion de Ventas")
+g.titulo("Distribucion por Producto")
+g.tipo_trazado("pastel")
+g.etiqueta_x("Productos")
+g.serie("Manzanas", [30])
+g.serie("Bananas", [25])
+g.serie("Naranjas", [20])
+g.serie("Peras", [15])
+g.serie("Uvas", [10])
+
+guardar_grafica("composicion_pastel.png")
+imprimir("Grafica de pastel guardada")

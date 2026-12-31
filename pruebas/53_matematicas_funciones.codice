@@ -1,0 +1,5 @@
+imprimir("Pi:", pi)
+imprimir("E:", e)
+imprimir("Raiz cuadrada de 16:", raiz(16))
+imprimir("Logaritmo:", log(100))
+imprimir("Seno:", seno(pi / 2))

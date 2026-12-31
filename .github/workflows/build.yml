@@ -1,0 +1,66 @@
+name: Build Codice
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install PyInstaller PySide6-Essentials reportlab Pillow
+      - name: Construir Linux
+        run: |
+          chmod +x build_linux.sh
+          ./build_linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodiceLinux-1.2.15-x86_64
+          path: dist_linux/CodiceLinux-1.2.15-x86_64.tar.gz
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install PyInstaller PySide6-Essentials reportlab Pillow
+      - name: Construir macOS
+        run: |
+          chmod +x build_macos.sh
+          ./build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodiceMacOS-1.2.15
+          path: dist_macos/CodiceMacOS-1.2.15-*.tar.gz
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install PyInstaller PySide6-Essentials reportlab Pillow
+      - name: Construir Windows
+        run: python construir_todo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CodiceWindows-1.2.15
+          path: build/entrega

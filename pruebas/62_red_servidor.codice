@@ -1,0 +1,8 @@
+
+# Servidor básico HTTP
+# Servidor básico HTTP
+servidor = red_servidor(8080)
+imprimir("Servidor escuchando en puerto 8080")
+imprimir("URL base:", servidor.url_base)
+imprimir("Puerto:", servidor.puerto)
+imprimir("Estado:", servidor.estado)

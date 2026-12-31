@@ -1,0 +1,4 @@
+
+imprimir("Factorial 5:", factorial(5))
+imprimir("Máximo común divisor:", mcd(12, 18))
+imprimir("Mínimo común múltiplo:", mcm(4, 6))

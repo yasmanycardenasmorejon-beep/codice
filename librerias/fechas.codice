@@ -1,0 +1,133 @@
+# Libreria de fechas para Codice
+# Se usa con:  importar "fechas" como fechas
+
+variable nombres_dias = ["lunes", "martes", "miercoles", "jueves",
+                         "viernes", "sabado", "domingo"]
+
+variable nombres_meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+                          "julio", "agosto", "septiembre", "octubre",
+                          "noviembre", "diciembre"]
+
+funcion fecha_actual()
+    retornar hoy()
+fin
+
+funcion hora_actual()
+    retornar ahora()
+fin
+
+funcion fecha(anio, mes, dia)
+    retornar crear_fecha(anio, mes, dia)
+fin
+
+funcion formatear(fecha, formato = "%d/%m/%Y")
+    retornar fecha.strftime(formato)
+fin
+
+funcion formatear_fecha(fecha, formato = "%d/%m/%Y")
+    retornar formatear(fecha, formato)
+fin
+
+funcion sumar(fecha, dias)
+    retornar sumar_dias(fecha, dias)
+fin
+
+funcion restar(fecha, dias)
+    retornar restar_dias(fecha, dias)
+fin
+
+funcion diferencia(fecha1, fecha2)
+    retornar diferencia_dias(fecha1, fecha2)
+fin
+
+funcion dia_de_la_semana(fecha)
+    retornar nombres_dias[dia_semana(fecha)]
+fin
+
+funcion dia_semana_texto(fecha)
+    retornar dia_de_la_semana(fecha)
+fin
+
+funcion nombre_del_mes(fecha)
+    retornar nombres_meses[fecha.mes - 1]
+fin
+
+funcion mes_texto(fecha)
+    retornar nombre_del_mes(fecha)
+fin
+
+funcion es_bisiesto(anio)
+    variable divisible_4 = anio mod 4 == 0
+    variable divisible_100 = anio mod 100 == 0
+    variable divisible_400 = anio mod 400 == 0
+    retornar divisible_4 y (no divisible_100 o divisible_400)
+fin
+
+funcion dias_del_mes(anio, mes)
+    variable meses_31 = [1, 3, 5, 7, 8, 10, 12]
+    variable meses_30 = [4, 6, 9, 11]
+    si mes en meses_31
+        retornar 31
+    fin
+    si mes en meses_30
+        retornar 30
+    fin
+    si es_bisiesto(anio)
+        retornar 29
+    fin
+    retornar 28
+fin
+
+funcion edad(fecha_nacimiento)
+    variable actual = hoy()
+    variable anios = actual.anio - fecha_nacimiento.anio
+    variable cumple = crear_fecha(actual.anio, fecha_nacimiento.mes, fecha_nacimiento.dia)
+    si cumple > actual
+        anios = anios - 1
+    fin
+    retornar anios
+fin
+
+funcion dia_del_anio(fecha)
+    retornar dia_anio(fecha)
+fin
+
+funcion semana_del_anio(fecha)
+    retornar semana_anio(fecha)
+fin
+
+funcion primer_dia_del_mes(fecha)
+    retornar crear_fecha(fecha.anio, fecha.mes, 1)
+fin
+
+funcion ultimo_dia_del_mes(fecha)
+    variable siguiente_mes = fecha.mes + 1
+    variable siguiente_anio = fecha.anio
+    si siguiente_mes > 12
+        siguiente_mes = 1
+        siguiente_anio = siguiente_anio + 1
+    fin
+    retornar restar_dias(crear_fecha(siguiente_anio, siguiente_mes, 1), 1)
+fin
+
+funcion texto_larga(fecha)
+    retornar dia_de_la_semana(fecha) + " " + texto(fecha.dia) + " de " + \
+        nombre_del_mes(fecha) + " de " + texto(fecha.anio)
+fin
+
+funcion es_finde(fecha)
+    variable dia = dia_semana(fecha)
+    retornar dia == 5 o dia == 6
+fin
+
+funcion dias_habiles(fecha1, fecha2)
+    variable contador = 0
+    variable actual = fecha1
+    mientras actual <= fecha2
+        si no es_finde(actual)
+            contador = contador + 1
+        fin
+        actual = sumar_dias(actual, 1)
+    fin
+    retornar contador
+fin

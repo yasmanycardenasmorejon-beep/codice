@@ -1,0 +1,12 @@
+
+variable suma = 0
+para i en rango(0, 10)
+    suma = suma + i
+fin
+imprimir("Suma 0-9:", suma)
+
+variable suma_par = 0
+para i en rango(0, 10, 2)
+    suma_par = suma_par + i
+fin
+imprimir("Suma pares:", suma_par)

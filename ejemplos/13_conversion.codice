@@ -1,0 +1,12 @@
+# Conversion de codigo y archivos con la libreria "traduccion"
+#
+# Ejemplo sin archivos externos: traduce un fragmento de Codice a Python.
+
+importar "traduccion" as t
+
+variable codigo = "funcion doble(n)\n    retornar n * 2\nfin\n"
+variable python = t.convertir_texto(codigo, "codice", "python")
+imprimir(python)
+
+variable informe = t.soportados()
+imprimir(informe["nota"])

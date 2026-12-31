@@ -1,0 +1,135 @@
+# Libreria de archivos para Codice
+# Se usa con:  importar "archivos" como archivos
+
+funcion leer(ruta)
+    retornar leer_archivo(ruta)
+fin
+
+funcion escribir(ruta, contenido)
+    retornar escribir_archivo(ruta, contenido)
+fin
+
+funcion anexar(ruta, contenido)
+    retornar anexar_archivo(ruta, contenido)
+fin
+
+funcion leer_lineas(ruta)
+    variable contenido = leer_archivo(ruta)
+    si contenido == ""
+        retornar []
+    fin
+    variable lineas = contenido.separar("\n")
+    variable resultado = []
+    para cada linea en lineas
+        resultado.agregar(linea.quitar_espacios_derecha())
+    fin
+    retornar resultado
+fin
+
+funcion escribir_lineas(ruta, lineas)
+    retornar escribir_archivo(ruta, lineas.unir("\n"))
+fin
+
+funcion anexar_linea(ruta, linea)
+    retornar anexar_archivo(ruta, linea + "\n")
+fin
+
+funcion existe(ruta)
+    retornar existe_archivo(ruta)
+fin
+
+funcion es_directorio(ruta)
+    retornar es_carpeta(ruta)
+fin
+
+funcion crear_directorio(ruta)
+    retornar crear_carpeta(ruta)
+fin
+
+funcion eliminar(ruta)
+    retornar eliminar_archivo(ruta)
+fin
+
+funcion copiar(origen, destino)
+    retornar copiar_archivo(origen, destino)
+fin
+
+funcion mover(origen, destino)
+    retornar mover_archivo(origen, destino)
+fin
+
+funcion listar(ruta = ".")
+    retornar listar_carpeta(ruta)
+fin
+
+funcion tamano(ruta)
+    retornar tamano_archivo(ruta)
+fin
+
+funcion nombre(ruta)
+    retornar nombre_archivo(ruta)
+fin
+
+funcion extension(ruta)
+    retornar extension_archivo(ruta)
+fin
+
+funcion carpeta(ruta)
+    retornar carpeta_padre(ruta)
+fin
+
+funcion absoluta(ruta)
+    retornar ruta_completa(ruta)
+fin
+
+funcion combinar(a, b)
+    retornar combinar_ruta(a, b)
+fin
+
+funcion unir_rutas(a, b)
+    retornar combinar_ruta(a, b)
+fin
+
+funcion leer_json(ruta)
+    retornar json_decodificar(leer_archivo(ruta))
+fin
+
+funcion escribir_json(ruta, valor)
+    retornar escribir_archivo(ruta, json_codificar(valor, verdadero))
+fin
+
+funcion lineas_vacias(ruta)
+    variable lineas = leer_lineas(ruta)
+    variable contador = 0
+    para cada linea en lineas
+        si linea == ""
+            contador = contador + 1
+        fin
+    fin
+    retornar contador
+fin
+
+funcion buscar_en(ruta, texto_)
+    variable lineas = leer_lineas(ruta)
+    variable resultado = []
+    variable numero = 1
+    para cada linea en lineas
+        si linea.contiene(texto_)
+            resultado.agregar([numero, linea])
+        fin
+        numero = numero + 1
+    fin
+    retornar resultado
+fin
+
+funcion carpeta_actual()
+    retornar ruta_actual()
+fin
+
+funcion cambiar_carpeta(ruta)
+    retornar _cambiar_carpeta_nativa(ruta)
+fin
+
+funcion ir_a(ruta)
+    retornar _cambiar_carpeta_nativa(ruta)
+fin

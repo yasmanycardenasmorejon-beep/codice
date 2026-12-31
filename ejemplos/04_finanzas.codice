@@ -1,0 +1,48 @@
+# Ejemplo financiero: nomina, IVA y tabla de amortizacion
+
+importar "finanzas" como finanzas
+importar "textos" como textos
+
+# --- Sueldo mensual ---
+variable sueldo = 18500.0
+variable horas = 40
+imprimir("Sueldo mensual:", textos.formatear_numero(sueldo))
+imprimir("Hora laboral aproximada:",
+         textos.formatear_numero(finanzas.salario_por_hora(sueldo, horas)))
+
+# --- Precios con IVA ---
+variable precio = 1250.0
+imprimir("")
+imprimir("Precio sin IVA:", textos.formatear_numero(precio))
+imprimir("IVA:", textos.formatear_numero(finanzas.iva(precio)))
+imprimir("Precio con IVA:", textos.formatear_numero(finanzas.precio_con_iva(precio)))
+
+# --- Margen y punto de equilibrio ---
+variable costo = 780.0
+imprimir("")
+imprimir("Utilidad por pieza:", textos.formatear_numero(finanzas.utilidad(precio, costo)))
+imprimir("Margen:", textos.formatear_numero(finanzas.margen(precio, costo)) + " %")
+imprimir("Punto de equilibrio (piezas):",
+         textos.formatear_numero(finanzas.punto_equilibrio(12000, costo, precio), 1))
+
+# --- Prestamo hipotecario ---
+variable prestamo = 250000.0
+variable tabla = finanzas.amortizacion(prestamo, 0.11, 12)
+imprimir("")
+imprimir("=== Tabla de amortizacion (primeros 6 meses) ===")
+imprimir("Pago   Cuota      Interes    Capital    Saldo")
+para cada fila en tabla
+    si fila["pago"] <= 6
+        escribir(textos.alinear_derecha(texto(fila["pago"]), 5), "  ")
+        escribir(textos.alinear_derecha(textos.formatear_numero(fila["cuota"]), 11), "  ")
+        escribir(textos.alinear_derecha(textos.formatear_numero(fila["interes"]), 10), "  ")
+        escribir(textos.alinear_derecha(textos.formatear_numero(fila["capital"]), 10), "  ")
+        imprimir(textos.alinear_derecha(textos.formatear_numero(fila["saldo"]), 10))
+    fin
+fin
+
+# --- Decision de inversion con VAN y TIR ---
+variable flujos = [-100000, 25000, 30000, 35000, 40000]
+imprimir("")
+imprimir("VAN al 12%:", textos.formatear_numero(finanzas.van(flujos, 0.12)))
+imprimir("TIR:", textos.formatear_numero(finanzas.tir(flujos) * 100, 2) + " %")

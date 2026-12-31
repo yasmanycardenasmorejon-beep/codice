@@ -1,0 +1,5 @@
+
+variable nombres = ["Ana", "Luis", "Maria", "Juan"]
+para cada nombre en nombres
+    imprimir("Nombre:", nombre)
+fin

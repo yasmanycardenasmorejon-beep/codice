@@ -1,0 +1,530 @@
+# qt6.codice - Biblioteca Qt6 (PySide6) para el lenguaje Codice.
+# Uso:
+#   importar "qt6" como qt
+#   variable app = qt.aplicacion("Mi app", 640, 480)
+
+funcion aplicacion(titulo = "Codice Qt6", ancho = 800, alto = 600)
+    retornar qt_aplicacion(titulo, ancho, alto)
+fin
+
+funcion dialogo(titulo = "Codice Qt6", ancho = 480, alto = 320)
+    retornar qt_dialogo(titulo, ancho, alto)
+fin
+
+funcion ventana_secundaria(titulo = "Codice", ancho = 700, alto = 520, padre = nulo)
+    retornar qt_ventana_secundaria(titulo, ancho, alto, padre)
+fin
+
+funcion ventana_mostrar(ventana)
+    retornar qt_ventana_mostrar(ventana)
+fin
+
+funcion ventana_cerrar(ventana)
+    retornar qt_ventana_cerrar(ventana)
+fin
+
+funcion ventana_titulo(ventana)
+    retornar qt_ventana_titulo(ventana)
+fin
+
+funcion ventana_cambiar_titulo(ventana, texto)
+    retornar qt_ventana_cambiar_titulo(ventana, texto)
+fin
+
+funcion ventana_tamano(ventana)
+    retornar qt_ventana_tamano(ventana)
+fin
+
+funcion etiqueta(ventana, texto = "")
+    retornar qt_etiqueta(ventana, texto)
+fin
+
+funcion boton(ventana, texto = "", accion = nulo)
+    retornar qt_boton(ventana, texto, accion)
+fin
+
+funcion campo(ventana, texto = "")
+    retornar qt_campo(ventana, texto)
+fin
+
+funcion area(ventana, texto = "", alto = 8)
+    retornar qt_area(ventana, texto, alto)
+fin
+
+funcion casilla(ventana, texto = "", accion = nulo)
+    retornar qt_casilla(ventana, texto, accion)
+fin
+
+funcion radio(ventana, texto = "", accion = nulo)
+    retornar qt_radio(ventana, texto, accion)
+fin
+
+funcion desplegable(ventana, elementos = [], accion = nulo)
+    retornar qt_desplegable(ventana, elementos, accion)
+fin
+
+funcion lista(ventana, elementos = [])
+    retornar qt_lista(ventana, elementos)
+fin
+
+funcion barra(ventana, maximo = 100, valor = 0)
+    retornar qt_barra(ventana, maximo, valor)
+fin
+
+funcion escala(ventana, minimo = 0, maximo = 100, accion = nulo)
+    retornar qt_escala(ventana, minimo, maximo, accion)
+fin
+
+funcion deslizador_vertical(ventana, minimo = 0, maximo = 100, accion = nulo)
+    retornar qt_deslizador_vertical(ventana, minimo, maximo, accion)
+fin
+
+funcion dial(ventana, minimo = 0, maximo = 100, accion = nulo)
+    retornar qt_dial(ventana, minimo, maximo, accion)
+fin
+
+funcion separador(ventana, horizontal = verdadero)
+    retornar qt_separador(ventana, horizontal)
+fin
+
+funcion panel(ventana, texto = "")
+    retornar qt_panel(ventana, texto)
+fin
+
+funcion marco(ventana, texto = "")
+    retornar qt_marco(ventana, texto)
+fin
+
+funcion tabla(ventana, columnas = [])
+    retornar qt_tabla(ventana, columnas)
+fin
+
+funcion tabla_agregar(tabla_control, valores)
+    retornar qt_tabla_agregar(tabla_control, valores)
+fin
+
+funcion tabla_limpiar(tabla_control)
+    retornar qt_tabla_limpiar(tabla_control)
+fin
+
+funcion arbol(ventana, columnas = [])
+    retornar qt_arbol(ventana, columnas)
+fin
+
+funcion arbol_agregar(arbol_control, padre, texto)
+    retornar qt_arbol_agregar(arbol_control, padre, texto)
+fin
+
+funcion pestanas(ventana)
+    retornar qt_pestanas(ventana)
+fin
+
+funcion pestana(cuaderno, titulo)
+    retornar qt_pestana(cuaderno, titulo)
+fin
+
+funcion pestana_elegir(cuaderno, indice)
+    retornar qt_pestana_elegir(cuaderno, indice)
+fin
+
+# --- Extras del motor Qt6 (Designer) ---
+funcion caja(ventana, texto = "")
+    retornar qt_caja(ventana, texto)
+fin
+
+funcion marco_plano(ventana, fondo = "#2d2d30", borde = nulo)
+    retornar qt_marco_plano(ventana, fondo, borde)
+fin
+
+funcion area_texto(ventana, alto = 8, texto = "")
+    retornar qt_area_texto(ventana, alto, texto)
+fin
+
+funcion geometria(control)
+    retornar qt_geometria(control)
+fin
+
+funcion tabla_titulo(tabla_control, columna, titulo)
+    retornar qt_tabla_titulo(tabla_control, columna, titulo)
+fin
+
+funcion arbol_agregar_id(arbol_control, padre, texto)
+    retornar qt_arbol_agregar_id(arbol_control, padre, texto)
+fin
+
+funcion arbol_limpiar(arbol_control)
+    retornar qt_arbol_limpiar(arbol_control)
+fin
+
+funcion arbol_seleccion(arbol_control)
+    retornar qt_arbol_seleccion(arbol_control)
+fin
+
+funcion arbol_texto_seleccion(arbol_control)
+    retornar qt_arbol_texto_seleccion(arbol_control)
+fin
+
+funcion arbol_elegir(arbol_control, iid)
+    retornar qt_arbol_elegir(arbol_control, iid)
+fin
+
+funcion arbol_expander(arbol_control)
+    retornar qt_arbol_expander(arbol_control)
+fin
+
+funcion arbol_evento(arbol_control, manejador)
+    retornar qt_arbol_evento(arbol_control, manejador)
+fin
+
+funcion cuaderno_actual(cuaderno)
+    retornar qt_cuaderno_actual(cuaderno)
+fin
+
+funcion pestana_cerrar(cuaderno, indice)
+    retornar qt_pestana_cerrar(cuaderno, indice)
+fin
+
+funcion preguntar(ventana, titulo, texto)
+    retornar qt_preguntar(ventana, titulo, texto)
+fin
+
+funcion menu_contextual(ventana, opciones)
+    retornar qt_menu_contextual(ventana, opciones)
+fin
+
+funcion tecla(ventana, nombre, manejador)
+    retornar qt_tecla(ventana, nombre, manejador)
+fin
+
+funcion zona_txt(ventana, alto = 8, texto = "", scrollbar = verdadero)
+    retornar qt_zona_txt(ventana, alto, texto, scrollbar)
+fin
+
+funcion consola_error(area, texto)
+    retornar qt_consola_error(area, texto)
+fin
+
+funcion boton_icono(ventana, ruta, texto = "", accion = nulo)
+    retornar qt_boton_icono(ventana, ruta, texto, accion)
+fin
+
+funcion doble_clic(control, manejador)
+    retornar qt_doble_clic(control, manejador)
+fin
+
+funcion lienzo_limpiar(control)
+    retornar qt_lienzo_limpiar(control)
+fin
+
+funcion lienzo_linea(control, x1, y1, x2, y2, color = "negro", ancho = 1)
+    retornar qt_lienzo_linea(control, x1, y1, x2, y2, color, ancho)
+fin
+
+funcion lienzo_rectangulo(control, x1, y1, x2, y2, relleno = nulo, borde = "negro", ancho = 1)
+    retornar qt_lienzo_rectangulo(control, x1, y1, x2, y2, relleno, borde, ancho)
+fin
+
+funcion lienzo_rectangulo_redondo(control, x1, y1, x2, y2, radio = 4, relleno = nulo, borde = "negro", ancho = 1)
+    retornar qt_lienzo_rectangulo_redondo(control, x1, y1, x2, y2, radio, relleno, borde, ancho)
+fin
+
+funcion tabla_celda(tabla_control, fila, columna)
+    retornar qt_tabla_celda(tabla_control, fila, columna)
+fin
+
+funcion tabla_establecer_celda(tabla_control, fila, columna, valor)
+    retornar qt_tabla_establecer_celda(tabla_control, fila, columna, valor)
+fin
+
+funcion tabla_contar_filas(tabla_control)
+    retornar qt_tabla_contar_filas(tabla_control)
+fin
+
+funcion tabla_contar_columnas(tabla_control)
+    retornar qt_tabla_contar_columnas(tabla_control)
+fin
+
+funcion tabla_quitar_fila(tabla_control, fila)
+    retornar qt_tabla_quitar_fila(tabla_control, fila)
+fin
+
+funcion tabla_fila_actual(tabla_control)
+    retornar qt_tabla_fila_actual(tabla_control)
+fin
+
+funcion tabla_definir_columnas(tabla_control, titulos)
+    retornar qt_tabla_definir_columnas(tabla_control, titulos)
+fin
+
+funcion tabla_vincular(tabla_control, ruta, nombre_tabla, columnas = nulo)
+    retornar qt_tabla_vincular(tabla_control, ruta, nombre_tabla, columnas)
+fin
+
+funcion control_visible(control, activo)
+    retornar qt_control_visible(control, activo)
+fin
+
+funcion lista_vincular(control, ruta, nombre_tabla, columnas = nulo)
+    retornar qt_lista_vincular(control, ruta, nombre_tabla, columnas)
+fin
+
+funcion insertar_codigo(area, texto)
+    retornar qt_insertar_codigo(area, texto)
+fin
+
+funcion pedir_carpeta(ventana, titulo = "Elegir carpeta")
+    retornar qt_pedir_carpeta(ventana, titulo)
+fin
+
+funcion lienzo_ovalo(control, x1, y1, x2, y2, relleno = nulo, borde = "negro", ancho = 1)
+    retornar qt_lienzo_ovalo(control, x1, y1, x2, y2, relleno, borde, ancho)
+fin
+
+funcion lienzo_arco(control, x1, y1, x2, y2, inicio = 0, grados = 90, relleno = nulo, borde = "negro", ancho = 1)
+    retornar qt_lienzo_arco(control, x1, y1, x2, y2, inicio, grados, relleno, borde, ancho)
+fin
+
+funcion lienzo_punto(control, x, y, color = "negro", radio = 3)
+    retornar qt_lienzo_punto(control, x, y, color, radio)
+fin
+
+funcion lienzo_texto(control, x, y, contenido, color = "negro", tamano = 12)
+    retornar qt_lienzo_texto(control, x, y, contenido, color, tamano)
+fin
+
+funcion lienzo_imagen(control, ruta, x = 0, y = 0)
+    retornar qt_lienzo_imagen(control, ruta, x, y)
+fin
+
+funcion apilador(ventana)
+    retornar qt_apilador(ventana)
+fin
+
+funcion divisor(ventana, horizontal = verdadero)
+    retornar qt_divisor(ventana, horizontal)
+fin
+
+funcion lienzo(ventana, ancho = 400, alto = 300, fondo = nulo)
+    retornar qt_lienzo(ventana, ancho, alto, fondo)
+fin
+
+funcion area_desplazable(ventana)
+    retornar qt_area_desplazable(ventana)
+fin
+
+funcion calendario(ventana)
+    retornar qt_calendario(ventana)
+fin
+
+funcion fecha(ventana)
+    retornar qt_fecha(ventana)
+fin
+
+funcion fecha_hora(ventana)
+    retornar qt_fecha_hora(ventana)
+fin
+
+funcion numero_entero(ventana, minimo = 0, maximo = 100, valor = 0)
+    retornar qt_numero_entero(ventana, minimo, maximo, valor)
+fin
+
+funcion numero_decimal(ventana, minimo = 0.0, maximo = 100.0, valor = 0.0)
+    retornar qt_numero_decimal(ventana, minimo, maximo, valor)
+fin
+
+funcion contador(ventana, valor = 0, digitos = 3)
+    retornar qt_contador(ventana, valor, digitos)
+fin
+
+funcion barra_estado(ventana, texto = "Listo")
+    retornar qt_barra_estado(ventana, texto)
+fin
+
+funcion colocar(control, x = nulo, y = nulo, ancho = nulo, alto = nulo)
+    retornar qt_colocar(control, x, y, ancho, alto)
+fin
+
+funcion dimensionar(control, ancho, alto)
+    retornar qt_dimensionar(control, ancho, alto)
+fin
+
+funcion texto_de(control)
+    retornar qt_texto_de(control)
+fin
+
+funcion establecer(control, valor)
+    retornar qt_establecer(control, valor)
+fin
+
+funcion verificar(control)
+    retornar qt_verificar(control)
+fin
+
+funcion marcar(control, valor)
+    retornar qt_marcar(control, valor)
+fin
+
+funcion lista_agregar(lista_control, texto)
+    retornar qt_lista_agregar(lista_control, texto)
+fin
+
+funcion lista_quitar(lista_control, indice)
+    retornar qt_lista_quitar(lista_control, indice)
+fin
+
+funcion lista_vaciar(lista_control)
+    retornar qt_lista_vaciar(lista_control)
+fin
+
+funcion lista_indice(lista_control)
+    retornar qt_lista_indice(lista_control)
+fin
+
+funcion lista_texto(lista_control, indice)
+    retornar qt_lista_texto(lista_control, indice)
+fin
+
+funcion lista_seleccionar(lista_control, indice)
+    retornar qt_lista_seleccionar(lista_control, indice)
+fin
+
+funcion lista_evento(lista_control, manejador)
+    retornar qt_lista_evento(lista_control, manejador)
+fin
+
+funcion menu(ventana, nombre)
+    retornar qt_menu(ventana, nombre)
+fin
+
+funcion opcion_menu(ventana, nombre_menu, texto, accion)
+    retornar qt_opcion_menu(ventana, nombre_menu, texto, accion)
+fin
+
+funcion barra_herramientas(ventana, texto = "Herramientas")
+    retornar qt_barra_herramientas(ventana, texto)
+fin
+
+funcion boton_barra(barra_control, texto, accion)
+    retornar qt_boton_barra(barra_control, texto, accion)
+fin
+
+funcion evento(control, nombre, accion)
+    retornar qt_evento(control, nombre, accion)
+fin
+
+funcion mensaje(ventana, titulo, texto)
+    retornar qt_mensaje(ventana, titulo, texto)
+fin
+
+funcion mensaje_error(ventana, titulo, texto)
+    retornar qt_mensaje_error(ventana, titulo, texto)
+fin
+
+funcion aviso(ventana, titulo, texto)
+    retornar qt_aviso(ventana, titulo, texto)
+fin
+
+funcion pedir_texto(ventana, titulo, etiqueta)
+    retornar qt_pedir_texto(ventana, titulo, etiqueta)
+fin
+
+funcion pedir_numero(ventana, titulo, etiqueta, valor = 0)
+    retornar qt_pedir_numero(ventana, titulo, etiqueta, valor)
+fin
+
+funcion pedir_archivo(ventana, titulo)
+    retornar qt_pedir_archivo(ventana, titulo)
+fin
+
+funcion guardar_archivo(ventana, titulo, nombre = "archivo.txt")
+    retornar qt_guardar_archivo(ventana, titulo, nombre)
+fin
+
+funcion elegir_color(ventana, titulo = "Color")
+    retornar qt_elegir_color(ventana, titulo)
+fin
+
+funcion elegir_fuente(ventana, titulo = "Fuente")
+    retornar qt_elegir_fuente(ventana, titulo)
+fin
+
+funcion ejecutar(ventana)
+    qt_ejecutar(ventana)
+    retornar nulo
+fin
+
+funcion salir(codigo = 0)
+    qt_salir(codigo)
+    retornar nulo
+fin
+
+funcion ruta_recurso(relativa)
+    retornar qt_ruta_recurso(relativa)
+fin
+
+funcion icono_archivo(ruta)
+    retornar qt_icono_archivo(ruta)
+fin
+
+funcion temporizador(ventana, milisegundos, accion, repetir = falso)
+    retornar qt_temporizador(ventana, milisegundos, accion, repetir)
+fin
+
+funcion temporizador_cancelar(ventana, identificador)
+    retornar qt_temporizador_cancelar(ventana, identificador)
+fin
+
+funcion imagen(ventana, ruta)
+    retornar qt_imagen_control(ventana, ruta)
+fin
+
+funcion consola_append(area, texto)
+    retornar qt_consola_append(area, texto)
+fin
+funcion portapapeles_copiar(texto)
+    retornar qt_portapapeles_copiar(texto)
+fin
+
+funcion portapapeles_pegar()
+    retornar qt_portapapeles_pegar()
+fin
+
+funcion ajustes_guardar(clave, valor)
+    retornar qt_ajustes_guardar(clave, valor)
+fin
+
+funcion ajustes_recuperar(clave, defecto = "")
+    retornar qt_ajustes_recuperar(clave, defecto)
+fin
+
+funcion caja_vertical(ventana)
+    retornar qt_caja_vertical(ventana)
+fin
+
+funcion caja_horizontal(ventana)
+    retornar qt_caja_horizontal(ventana)
+fin
+
+funcion rejilla(ventana)
+    retornar qt_rejilla(ventana)
+fin
+
+funcion agregar_a_caja(caja, control)
+    retornar qt_agregar_a_caja(caja, control)
+fin
+
+funcion agregar_a_rejilla(rejilla_control, control, fila = 0, columna = 0)
+    retornar qt_agregar_a_rejilla(rejilla_control, control, fila, columna)
+fin
+
+funcion icono_ventana(ventana, ruta)
+    retornar qt_icono_ventana(ventana, ruta)
+fin
+
+funcion hiperenlace(ventana, texto = "", url = "")
+    retornar qt_hiperenlace(ventana, texto, url)
+fin
+
+funcion atajo_teclado(ventana, tecla, accion)
+    retornar qt_atajo_teclado(ventana, tecla, accion)
+fin

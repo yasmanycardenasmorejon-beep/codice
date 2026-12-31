@@ -1,0 +1,5 @@
+
+imprimir("Fecha actual:", fecha_actual())
+imprimir("Año actual:", ano(fecha_actual()))
+imprimir("Mes actual:", mes(fecha_actual()))
+imprimir("Dia actual:", dia(fecha_actual()))

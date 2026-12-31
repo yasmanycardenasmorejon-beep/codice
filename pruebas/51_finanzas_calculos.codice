@@ -1,0 +1,5 @@
+importar "finanzas" como finanzas
+
+imprimir("IVA (21%):", finanzas.iva(100, 0.21))
+imprimir("Descuento (10%):", finanzas.descuento(100, 10))
+imprimir("Interés simple:", finanzas.interes_simple(1000, 0.05, 2))

@@ -1,0 +1,15 @@
+
+# Crear archivo con datos
+escribir("prueba_archivo.txt", "Linea 1
+Linea 2
+Linea 3")
+imprimir("Archivo creado")
+
+# Agregar al final
+escribir("prueba_archivo.txt", "Linea 4", append=true)
+imprimir("Linea añadida")
+
+# Leer de nuevo
+contenido = leer("prueba_archivo.txt")
+imprimir("Contenido completo:")
+imprimir(contenido)

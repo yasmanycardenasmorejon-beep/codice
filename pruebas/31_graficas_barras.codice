@@ -1,0 +1,12 @@
+
+g = grafica("Ventas por Mes")
+g.titulo("Comparativa de Ventas")
+g.tipo_trazado("barras")
+g.etiqueta_x("Mes")
+g.etiqueta_y("Euros")
+g.serie("Enero", [100, 150, 120])
+g.serie("Febrero", [120, 180, 160])
+g.serie("Marzo", [140, 200, 170])
+
+guardar_grafica("ventas_barras.png")
+imprimir("Grafica de barras guardada")

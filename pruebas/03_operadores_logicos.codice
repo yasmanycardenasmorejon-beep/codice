@@ -1,0 +1,13 @@
+
+variable a = 10
+variable b = 20
+
+imprimir("a > b:", a > b)
+imprimir("a < b:", a < b)
+imprimir("a == b:", a == b)
+imprimir("a != b:", a != b)
+imprimir("a >= b:", a >= b)
+imprimir("a <= b:", a <= b)
+imprimir("a > 0 y b > 0:", a > 0 y b > 0)
+imprimir("a > 0 o b < 0:", a > 0 o b < 0)
+imprimir("no (a == b):", no(a == b))

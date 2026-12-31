@@ -1,0 +1,27 @@
+# Libreria de conversion de archivos y codigo para Codice
+# Se usa con:  importar "traduccion" as t
+#
+# La conversion Codice <-> Python y la copia de archivos binarios se implementan
+# en interprete/traduccion.py con la biblioteca estandar de Python. Esta
+# libreria solo expone esa funcion al lenguaje Codice; no usa paquetes externos.
+
+funcion convertir_texto(texto_, origen, destino)
+    retornar traducir_texto(texto_, origen, destino)
+fin
+
+funcion convertir_archivo(origen, destino)
+    retornar traducir_archivo(origen, destino)
+fin
+
+funcion lenguaje(ruta)
+    retornar traduccion_lenguaje(ruta)
+fin
+
+funcion soportados()
+    retornar {
+        "codice_a_python": verdadero,
+        "python_a_codice": verdadero,
+        "binarios": "copia",
+        "nota": "La conversion general entre cualquier lenguaje no es deterministica; esta libreria traduce Codice <-> Python y copia binarios."
+    }
+fin

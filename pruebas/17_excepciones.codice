@@ -1,0 +1,8 @@
+imprimir("Comenzando...")
+intentar
+    imprimir("Dentro de intentar")
+    lanzar "Esta es una prueba de error"
+atrapar e
+    imprimir("Capturada:", e)
+fin
+imprimir("Despues del bloque")

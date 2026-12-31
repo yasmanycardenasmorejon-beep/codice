@@ -1,0 +1,4 @@
+
+imprimir("Ruta actual:", ruta_actual())
+imprimir("Directorio actual:", directorio_actual())
+imprimir("Archivo existe:", archivo_existe("prueba_sistema.txt"))

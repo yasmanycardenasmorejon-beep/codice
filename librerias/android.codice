@@ -1,0 +1,232 @@
+# Biblioteca Android para Codice
+# Se usa con:  importar "android" como android
+#
+# Genera un proyecto Android Studio con una pantalla simple y permite
+# compilarlo con Gradle e instalarlo en un dispositivo/emulador con adb.
+#
+# Ejemplo:
+#   importar "android" como android
+#   variable app = android.proyecto("MiApp", "com.ejemplo.miapp")
+#   android.pantalla("Hola desde Codice")
+#   variable build = android.compilar()
+#   imprimir build["codigo"]
+#
+# Para compilar hace falta Android SDK, JDK y Gradle (o Android Studio).
+# La librería genera el proyecto; la compilación la hace Gradle.
+
+variable ruta_android = ""
+variable paquete_android = "com.ejemplo.miapp"
+variable min_sdk_android = 24
+variable target_sdk_android = 35
+
+funcion _ruta_java()
+    retornar combinar_ruta(ruta_android, "app/src/main/java/" + reemplazar(paquete_android, ".", "/"))
+fin
+
+funcion _ruta_res()
+    retornar combinar_ruta(ruta_android, "app/src/main/res")
+fin
+
+funcion _crear_estructura()
+    si ruta_android == ""
+        retornar
+    fin
+    crear_carpeta(ruta_android)
+    crear_carpeta(combinar_ruta(ruta_android, "app"))
+    crear_carpeta(combinar_ruta(ruta_android, "app/src"))
+    crear_carpeta(combinar_ruta(ruta_android, "app/src/main"))
+    crear_carpeta(combinar_ruta(ruta_android, "app/src/main/java"))
+    crear_carpeta(_ruta_java())
+    crear_carpeta(combinar_ruta(_ruta_res(), "values"))
+    crear_carpeta(combinar_ruta(_ruta_res(), "layout"))
+fin
+
+funcion _manifest()
+    retornar "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+        "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n" +
+        "    <application android:allowBackup=\"true\" android:label=\"@string/app_name\" android:theme=\"@style/Theme.CodigoAndroid\">\n" +
+        "        <activity android:name=\".MainActivity\" android:exported=\"true\">\n" +
+        "            <intent-filter>\n" +
+        "                <action android:name=\"android.intent.action.MAIN\" />\n" +
+        "                <category android:name=\"android.intent.category.LAUNCHER\" />\n" +
+        "            </intent-filter>\n" +
+        "        </activity>\n" +
+        "    </application>\n" +
+        "</manifest>\n"
+fin
+
+funcion _gradle_app()
+    retornar "plugins \{\n" +
+        "    id(\"com.android.application\")\n" +
+        "    id(\"org.jetbrains.kotlin.android\")\n" +
+        "\}\n\n" +
+        "android \{\n" +
+        "    namespace = \"" + paquete_android + "\"\n" +
+        "    compileSdk = 35\n\n" +
+        "    defaultConfig \{\n" +
+        "        applicationId = \"" + paquete_android + "\"\n" +
+        "        minSdk = " + texto(min_sdk_android) + "\n" +
+        "        targetSdk = " + texto(target_sdk_android) + "\n" +
+        "        versionCode = 1\n" +
+        "        versionName = \"1.0\"\n" +
+        "    \}\n\n" +
+        "    buildTypes \{\n" +
+        "        release \{\n" +
+        "            isMinifyEnabled = false\n" +
+        "        \}\n" +
+        "    \}\n\n" +
+        "    compileOptions \{\n" +
+        "        sourceCompatibility = JavaVersion.VERSION_17\n" +
+        "        targetCompatibility = JavaVersion.VERSION_17\n" +
+        "    \}\n\n" +
+        "    kotlinOptions \{\n" +
+        "        jvmTarget = \"17\"\n" +
+        "    \}\n" +
+        "\}\n\n" +
+        "dependencies \{\n" +
+        "    implementation(\"androidx.core:core-ktx:1.13.1\")\n" +
+        "\}\n"
+fin
+
+funcion _main_actividad(mensaje)
+    retornar "package " + paquete_android + "\n\n" +
+        "import android.os.Bundle\n" +
+        "import android.widget.Button\n" +
+        "import android.widget.TextView\n" +
+        "import android.widget.Toast\n" +
+        "import android.app.Activity\n\n" +
+        "class MainActivity : Activity() \{\n" +
+        "    override fun onCreate(savedInstanceState: Bundle?) \{\n" +
+        "        super.onCreate(savedInstanceState)\n" +
+        "        setContentView(R.layout.activity_main)\n\n" +
+        "        val texto = findViewById<TextView>(R.id.texto)\n" +
+        "        val boton = findViewById<Button>(R.id.boton)\n\n" +
+        "        texto.text = \"" + mensaje + "\"\n" +
+        "        texto.textSize = 24f\n\n" +
+        "        boton.setOnClickListener \{\n" +
+        "            Toast.makeText(this, \"Mensaje desde Codice\", Toast.LENGTH_SHORT).show()\n" +
+        "        \}\n" +
+        "    \}\n" +
+        "\}\n"
+fin
+
+funcion pantalla(mensaje = "Hola desde Codice", paquete = "")
+    si paquete != ""
+        paquete_android = paquete
+    fin
+    _crear_estructura()
+    escribir_archivo(combinar_ruta(_ruta_java(), "MainActivity.kt"), _main_actividad(mensaje))
+    escribir_archivo(combinar_ruta(_ruta_res(), "values/strings.xml"),
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+        "<resources>\n" +
+        "    <string name=\"app_name\">MiApp</string>\n" +
+        "</resources>\n")
+    escribir_archivo(combinar_ruta(_ruta_res(), "layout/activity_main.xml"),
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+        "<LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n" +
+        "    android:layout_width=\"match_parent\"\n" +
+        "    android:layout_height=\"match_parent\"\n" +
+        "    android:orientation=\"vertical\"\n" +
+        "    android:gravity=\"center\">\n" +
+        "    <TextView\n" +
+        "        android:id=\"@+id/texto\"\n" +
+        "        android:layout_width=\"wrap_content\"\n" +
+        "        android:layout_height=\"wrap_content\"\n" +
+        "        android:text=\"Hola\" />\n" +
+        "    <Button\n" +
+        "        android:id=\"@+id/boton\"\n" +
+        "        android:layout_width=\"wrap_content\"\n" +
+        "        android:layout_height=\"wrap_content\"\n" +
+        "        android:text=\"Pulsar\" />\n" +
+        "</LinearLayout>\n")
+    escribir_archivo(combinar_ruta(ruta_android, "app/src/main/AndroidManifest.xml"), _manifest())
+    retornar verdadero
+fin
+
+funcion proyecto(nombre = "MiApp", paquete = "com.ejemplo.miapp", min_sdk = 24, target_sdk = 35)
+    ruta_android = combinar_ruta("proyectos", nombre)
+    paquete_android = paquete
+    min_sdk_android = min_sdk
+    target_sdk_android = target_sdk
+    _crear_estructura()
+
+    escribir_archivo(combinar_ruta(ruta_android, "settings.gradle.kts"),
+        "pluginManagement \{\n" +
+        "    repositories \{\n" +
+        "        google()\n" +
+        "        mavenCentral()\n" +
+        "        gradlePluginPortal()\n" +
+        "    \}\n" +
+        "\}\n\n" +
+        "dependencyResolutionManagement \{\n" +
+        "    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n" +
+        "    repositories \{\n" +
+        "        google()\n" +
+        "        mavenCentral()\n" +
+        "    \}\n" +
+        "\}\n\n" +
+        "rootProject.name = \"" + nombre + "\"\n" +
+        "include(\":app\")\n")
+
+    escribir_archivo(combinar_ruta(ruta_android, "build.gradle.kts"),
+        "plugins \{\n" +
+        "    id(\"com.android.application\") version \"8.5.2\" apply false\n" +
+        "    id(\"org.jetbrains.kotlin.android\") version \"2.0.20\" apply false\n" +
+        "\}\n")
+
+    escribir_archivo(combinar_ruta(ruta_android, "gradle.properties"),
+        "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\n" +
+        "android.useAndroidX=true\n" +
+        "kotlin.code.style=official\n")
+
+    escribir_archivo(combinar_ruta(ruta_android, "app/build.gradle.kts"), _gradle_app())
+
+    escribir_archivo(combinar_ruta(_ruta_res(), "values/themes.xml"),
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+        "<resources>\n" +
+        "    <style name=\"Theme.CodigoAndroid\" parent=\"android:Theme.Material.Light.NoActionBar\" />\n" +
+        "</resources>\n")
+
+    pantalla("Hola desde Codice")
+    escribir_archivo(combinar_ruta(ruta_android, "README.md"),
+        "Proyecto Android generado con Codice.\n\n" +
+        "Abre esta carpeta en Android Studio y espera a sincronizar Gradle.\n" +
+        "Luego ejecuta la app en un emulador o dispositivo.\n")
+    retornar ruta_android
+fin
+
+funcion permiso(nombre_permisso)
+    variable manifest = combinar_ruta(ruta_android, "app/src/main/AndroidManifest.xml")
+    si existe_archivo(manifest) == falso
+        retornar falso
+    fin
+    variable contenido = leer_archivo(manifest)
+    variable linea = "    <uses-permission android:name=\"" + nombre_permisso + "\" />"
+    escribir_archivo(manifest, reemplazar(contenido, "</manifest>", linea + "\n</manifest>"))
+    retornar verdadero
+fin
+
+funcion _ruta_apk(tipo = "debug")
+    retornar combinar_ruta(ruta_android, "app/build/outputs/apk/" + tipo + "/app-" + tipo + ".apk")
+fin
+
+funcion compilar(tipo = "debug")
+    si ruta_android == ""
+        retornar {"codigo": -1, "salida": "", "error": "No hay proyecto Android. Usa android.proyecto(...) primero."}
+    fin
+    variable orden = "cd '" + ruta_android + "' && "
+    si existe_archivo(combinar_ruta(ruta_android, "gradlew"))
+        orden = orden + "./gradlew assemble" + texto(tipo)
+    sino
+        orden = orden + "gradle assemble" + texto(tipo)
+    fin
+    retornar ejecutar(orden)
+fin
+
+funcion instalar()
+    variable apk = _ruta_apk()
+    si existe_archivo(apk) == falso
+        retornar {"codigo": -1, "salida": "", "error": "No existe el APK: " + apk + ". Compila primero."}
+    fin
+    retornar ejecutar("adb install -r '" + apk + "'")
+fin

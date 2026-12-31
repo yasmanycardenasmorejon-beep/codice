@@ -1,0 +1,12 @@
+t = tabla(["producto", "precio", "cantidad"])
+t.add({"producto": "Manzana", "precio": 1.5, "cantidad": 10})
+t.add({"producto": "Platano", "precio": 0.8, "cantidad": 20})
+t.add({"producto": "Naranja", "precio": 1.2, "cantidad": 15})
+
+imprimir("Filas:", t.count())
+i = 0
+mientras i < t.count()
+    fila = t.get(i)
+    imprimir(fila)
+    i = i + 1
+fin

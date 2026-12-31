@@ -1,0 +1,55 @@
+# Calculos avanzados con Codice
+# Ejecutar con:  codice 10_calculos.codice
+
+importar "calculos" como cal
+
+# ---------- Estadistica ----------
+variable datos = [12, 15, 18, 21, 24, 27, 30, 33, 36, 39]
+imprimir("Datos:", datos)
+imprimir("Media:", cal.media(datos))
+imprimir("Mediana:", cal.mediana(datos))
+imprimir("Desviacion muestral:", cal.desviacion(datos, falso))
+imprimir("Varianza poblacional:", cal.varianza(datos))
+imprimir("Cuartiles:", cal.cuartiles(datos))
+imprimir("Percentil 90:", cal.percentil(datos, 90))
+
+# ---------- Regresion lineal ----------
+variable publicidad = [100, 200, 300, 400, 500, 600]
+variable ventas = [1500, 2200, 2900, 3600, 4300, 5000]
+variable ajuste = cal.regresion_lineal(publicidad, ventas)
+imprimir("")
+imprimir("Regresion ventas = f(publicidad)")
+imprimir("  Pendiente:", ajuste["pendiente"])
+imprimir("  Ordenada:", ajuste["ordenada"])
+imprimir("  Correlacion:", ajuste["r"])
+
+# ---------- Analisis numerico ----------
+funcion cuadrado(x)
+    retornar x ^ 2
+fin
+
+imprimir("")
+imprimir("Derivada de x^2 en 4:", cal.derivada(cuadrado, 4))
+imprimir("Integral de x^2 de 0 a 3:", cal.integral(cuadrado, 0, 3, 500))
+imprimir("Integral (Simpson):", cal.integral_simpson(cuadrado, 0, 3, 500))
+imprimir("Raiz de x^2 - 2:", cal.raiz_ecuacion(funcion(x) retornar x ^ 2 - 2 fin, 0, 2))
+imprimir("Newton en x^2 - 2:", cal.newton(funcion(x) retornar x ^ 2 - 2 fin, 1))
+
+# ---------- Matrices ----------
+variable a = [[1, 2], [3, 4]]
+variable b = [[5, 6], [7, 8]]
+imprimir("")
+imprimir("Matriz A + B:")
+imprimir(cal.matriz_texto(cal.matriz_sumar(a, b)))
+imprimir("Matriz A x B:")
+imprimir(cal.matriz_texto(cal.matriz_multiplicar(a, b)))
+imprimir("Determinante de A:", cal.matriz_determinante(a))
+imprimir("Inversa de A:")
+imprimir(cal.matriz_texto(cal.matriz_inversa(a)))
+
+# ---------- Unidades ----------
+imprimir("")
+imprimir("100 km en millas:", cal.convertir(100, "km", "mi"))
+imprimir("1 kg en libras:", cal.convertir(1, "kg", "libra"))
+imprimir("25 grados C en F:", cal.convertir(25, "c", "f"))
+imprimir("1 GB en MB:", cal.convertir(1, "gb", "mb"))

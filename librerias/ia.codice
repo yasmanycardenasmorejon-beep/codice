@@ -1,0 +1,43 @@
+# Biblioteca de agentes de inteligencia artificial para Codice
+# Se usa con:  importar "ia" como ia
+#
+# Hay dos formas de usarla:
+#   1) Agente local (sin clave, sin internet): ia.analizar(codigo) examina el
+#      codigo y reporta funciones, bucles, condicionales y avisos.
+#   2) Agente en la nube: define la variable de entorno CODICE_IA_API_KEY con tu
+#      clave y usa ia.preguntar / ia.resumir / ia.revisar.
+#
+# La clave NUNCA se escribe en el codigo ni se muestra: se lee del entorno.
+
+funcion clave()
+    retornar ia_clave()
+fin
+
+funcion preguntar(clave, prompt, modelo = "gpt-4o-mini")
+    retornar ia_preguntar(clave, modelo, [{"role": "user", "content": prompt}])
+fin
+
+funcion resumir(clave, texto_, modelo = "gpt-4o-mini")
+    retornar ia_preguntar(clave, modelo, [{"role": "user", "content": "Resume en un parrafo: " + texto_}])
+fin
+
+funcion revisar(clave, codigo, modelo = "gpt-4o-mini")
+    retornar ia_preguntar(clave, modelo, [{"role": "user", "content": "Revisa este codigo y di que mejorarias:\n" + codigo}])
+fin
+
+funcion analizar(codigo)
+    retornar ia_analizar(codigo)
+fin
+
+funcion informe(codigo)
+    variable r = ia_analizar(codigo)
+    variable lineas = ["Funciones: " + texto(longitud(r["funciones"])),
+                       "Bucles: " + texto(r["bucles"]),
+                       "Condicionales: " + texto(r["condicionales"]),
+                       "Retornos: " + texto(r["retornos"]),
+                       "Lineas: " + texto(r["lineas"])]
+    para cada aviso en r["avisos"]
+        lineas.agregar("Aviso: " + aviso)
+    fin
+    retornar lineas.unir("\n")
+fin

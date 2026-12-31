@@ -1,0 +1,10 @@
+
+t = tabla(["nombre", "edad", "ciudad"])
+t.add({"nombre": "Ana", "edad": 25, "ciudad": "Madrid"})
+t.add({"nombre": "Luis", "edad": 30, "ciudad": "Barcelona"})
+t.add({"nombre": "Maria", "edad": 28, "ciudad": "Valencia"})
+t.add({"nombre": "Juan", "edad": 35, "ciudad": "Sevilla"})
+imprimir("Filas añadidas:", t.count())
+imprimir("Tamaño:", t.tamaño())
+imprimir("Primera fila:", t.get(0))
+imprimir("Segunda fila:", t.get(1))

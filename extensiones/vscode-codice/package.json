@@ -1,0 +1,127 @@
+{
+  "name": "codice",
+  "displayName": "Códice - Lenguaje en español",
+  "description": "Lenguaje Códice para Visual Studio Code: resaltado, análisis y ejecución con intérprete y librerías incluidos.",
+  "version": "1.2.16",
+  "publisher": "YasmanyCrdenasMorejn",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yasmanycardenasmorejon-beep/codice"
+  },
+  "icon": "resources/codice-icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "codice",
+    "códice",
+    "spanish",
+    "language",
+    "interpreter"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:codice",
+    "onCommand:codice.runFile",
+    "onCommand:codice.analyzeFile",
+    "onCommand:codice.openExample"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "codice",
+        "aliases": [
+          "Códice",
+          "Codice"
+        ],
+        "extensions": [
+          ".codice"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "codice",
+        "scopeName": "source.codice",
+        "path": "./syntaxes/codice.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "codice",
+        "path": "./snippets/codice.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "codice.runFile",
+        "title": "Ejecutar archivo Códice",
+        "category": "Códice",
+        "icon": {
+          "light": "resources/run-light.svg",
+          "dark": "resources/run-dark.svg"
+        }
+      },
+      {
+        "command": "codice.analyzeFile",
+        "title": "Analizar archivo Códice",
+        "category": "Códice"
+      },
+      {
+        "command": "codice.openExample",
+        "title": "Abrir ejemplo incluido",
+        "category": "Códice"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codice.runFile",
+        "key": "ctrl+f5",
+        "when": "editorTextFocus && editorLangId == codice"
+      },
+      {
+        "command": "codice.runFile",
+        "key": "f5",
+        "when": "editorTextFocus && editorLangId == codice"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codice.runFile",
+          "when": "resourceExtname == .codice",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codice.runFile",
+          "when": "resourceExtname == .codice",
+          "group": "1_modification"
+        },
+        {
+          "command": "codice.analyzeFile",
+          "when": "resourceExtname == .codice",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Códice",
+      "properties": {
+        "codice.executablePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Ruta a codice.exe o al ejecutable de Códice. Vacío usa el intérprete incluido."
+        }
+      }
+    }
+  }
+}

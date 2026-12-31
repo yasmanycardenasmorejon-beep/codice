@@ -1,0 +1,8 @@
+
+t = tabla(["producto", "precio"])
+t.add({"producto": "Manzana", "precio": 1.5})
+t.add({"producto": "Platano", "precio": 0.8})
+
+imprimir("Antes:", t.get(0))
+t.set(0, {"producto": "Manzana", "precio": 2.0})
+imprimir("Despues:", t.get(0))

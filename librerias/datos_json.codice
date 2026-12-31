@@ -1,0 +1,31 @@
+# Libreria de JSON para Codice
+# Se usa con:  importar "datos_json" como datos_json
+
+funcion codificar(valor, bonito = falso)
+    retornar json_codificar(valor, bonito)
+fin
+
+funcion decodificar(texto_)
+    retornar json_decodificar(texto_)
+fin
+
+funcion guardar(ruta, valor)
+    retornar escribir_archivo(ruta, json_codificar(valor, verdadero))
+fin
+
+funcion cargar(ruta)
+    retornar json_decodificar(leer_archivo(ruta))
+fin
+
+funcion es_valido(texto_)
+    intentar
+        decodificar(texto_)
+        retornar verdadero
+    atrapar e
+        retornar falso
+    fin
+fin
+
+funcion bonito(valor)
+    retornar json_codificar(valor, verdadero)
+fin

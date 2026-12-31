@@ -1,0 +1,18 @@
+
+data = {"productos": ["Manzana", "Platano", "Naranja"], "precios": [1.5, 0.8, 1.2]}
+imprimir("Datos:", data)
+
+json_str = json_codificar(data)
+imprimir("JSON:", json_str)
+
+# Guardar a archivo
+guardar_archivo("productos.json", json_str)
+imprimir("Archivo guardado")
+
+# Leer de archivo
+contenido = leer("productos.json")
+imprimir("Contenido del archivo:", contenido)
+
+# Sanity check
+existe = archivo_existe("productos.json")
+imprimir("Archivo existe:", existe)

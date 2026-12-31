@@ -1,0 +1,16 @@
+# 12 - Comandos del sistema con la libreria "comandos"
+# Ejemplo del cookbook: cambiar de torre, listar y buscar archivos.
+
+importar "comandos" como terminal
+
+imprimir("Estas en: " + terminal.ruta())
+imprimir("Archivos de esta carpeta: " + texto(longitud(terminal.listar("."))))
+
+variable hallados = terminal.buscar("codice", ".")
+imprimir("Coincidencias con 'codice': " + texto(longitud(hallados)))
+si longitud(hallados) > 0
+    imprimir("Primera: " + hallados[0])
+fin
+
+terminal.cambiar("..")
+imprimir("Ahora estas en: " + terminal.ruta())

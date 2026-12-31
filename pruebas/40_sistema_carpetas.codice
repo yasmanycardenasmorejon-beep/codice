@@ -1,0 +1,7 @@
+
+imprimir("Carpeta actual:", directorio_actual())
+crear_carpeta("pruebas_sistema")
+imprimir("Carpeta creada")
+
+listar_archivos(".")
+imprimir("Listado completo")

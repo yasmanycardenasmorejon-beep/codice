@@ -1,0 +1,12 @@
+mi_sql = sql_conectar("prueba_sql.db")
+mi_sql.ejecutar("CREATE TABLE IF NOT EXISTS productos (id INTEGER PRIMARY KEY, nombre TEXT, precio REAL)")
+
+mi_sql.ejecutar("INSERT INTO productos VALUES (1, 'Manzana', 1.5)")
+mi_sql.ejecutar("INSERT INTO productos VALUES (2, 'Platano', 0.8)")
+mi_sql.ejecutar("INSERT INTO productos VALUES (3, 'Naranja', 1.2)")
+
+resultados = mi_sql.consultar("SELECT * FROM productos")
+imprimir("Productos:", resultados)
+imprimir("Filas afectadas:", mi_sql.filas_afectadas())
+
+mi_sql.cerrar()

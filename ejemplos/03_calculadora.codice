@@ -1,0 +1,37 @@
+# Calculadora interactiva con el lenguaje Codice
+
+variable operacion = ""
+
+mientras operacion != "5"
+    imprimir("")
+    imprimir("=========== CALCULADORA ===========")
+    imprimir("1. Suma")
+    imprimir("2. Resta")
+    imprimir("3. Multiplicacion")
+    imprimir("4. Division")
+    imprimir("5. Salir")
+    imprimir("==================================")
+    operacion = leer("Elige una opcion: ")
+
+    si operacion == "5"
+        imprimir("Hasta luego.")
+    sino
+        variable a = numero(leer("Primer numero: "))
+        variable b = numero(leer("Segundo numero: "))
+        si operacion == "1"
+            imprimir("Resultado:", a + b)
+        sino si operacion == "2"
+            imprimir("Resultado:", a - b)
+        sino si operacion == "3"
+            imprimir("Resultado:", a * b)
+        sino si operacion == "4"
+            intentar
+                imprimir("Resultado:", a / b)
+            atrapar error
+                imprimir("No se puede dividir entre cero.")
+            fin
+        sino
+            imprimir("Opcion no valida.")
+        fin
+    fin
+fin

@@ -1,0 +1,12 @@
+importar "listas" como listas
+
+t = tabla(["producto", "precio", "cantidad", "fecha"])
+t.add({"producto": "Product A", "precio": 10, "cantidad": 100, "fecha": "2024-01-01"})
+t.add({"producto": "Product B", "precio": 20, "cantidad": 200, "fecha": "2024-02-01"})
+t.add({"producto": "Product C", "precio": 30, "cantidad": 300, "fecha": "2024-03-01"})
+
+imprimir("Antes:", t.count())
+t.remove(1)
+imprimir("Despues de eliminar:", t.count())
+imprimir("Ordenadas:", listas.ordenar(t.obtener("precio")))
+imprimir("Total:", listas.suma(t.obtener("precio")))

@@ -1,0 +1,170 @@
+# Libreria de utilidades de texto para Codice
+# Se usa con:  importar "textos" como textos
+
+funcion titulo(texto_)
+    retornar texto_.titulo()
+fin
+
+funcion oracion(texto_)
+    retornar texto_.capitalizar()
+fin
+
+funcion repetir(texto_, n)
+    retornar texto_.repetir(n)
+fin
+
+funcion alinear_izquierda(texto_, ancho, relleno = " ")
+    retornar texto_.rellenar_derecha(ancho, relleno)
+fin
+
+funcion alinear_derecha(texto_, ancho, relleno = " ")
+    retornar texto_.rellenar_izquierda(ancho, relleno)
+fin
+
+funcion centrar(texto_, ancho, relleno = " ")
+    retornar texto_.centrar(ancho, relleno)
+fin
+
+funcion contar_palabras(texto_)
+    variable limpio = texto_.quitar_espacios()
+    si limpio == ""
+        retornar 0
+    fin
+    retornar longitud(limpio.separar())
+fin
+
+funcion contar_lineas(texto_)
+    si texto_ == ""
+        retornar 0
+    fin
+    retornar longitud(texto_.separar("\n"))
+fin
+
+funcion contar_ocurrencias(texto_, sub)
+    variable contador = 0
+    variable posicion = 0
+    mientras posicion < longitud(texto_)
+        variable indice_local = indice_de(texto_, sub, posicion)
+        si indice_local < 0
+            retornar contador
+        fin
+        contador = contador + 1
+        posicion = indice_local + longitud(sub)
+    fin
+    retornar contador
+fin
+
+funcion indice_de(texto_, sub, desde = 0)
+    variable resto = texto_.subtexto(desde)
+    variable localizado = resto.indice(sub)
+    si localizado < 0
+        retornar -1
+    fin
+    retornar desde + localizado
+fin
+
+funcion es_palindromo(texto_)
+    variable limpio = texto_.minusculas().quitar_espacios().reemplazar(" ", "")
+    variable sin_acentos = quitar_acentos(limpio)
+    retornar sin_acentos == sin_acentos.invertir()
+fin
+
+funcion palindromo(texto_)
+    retornar es_palindromo(texto_)
+fin
+
+funcion quitar_acentos(texto_)
+    variable mapa = {
+        "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u",
+        "Á": "A", "É": "E", "Í": "I", "Ó": "O", "Ú": "U", "Ü": "U",
+        "ñ": "n", "Ñ": "N",
+    }
+    variable resultado = texto_
+    para cada clave en mapa.claves()
+        resultado = resultado.reemplazar(clave, mapa[clave])
+    fin
+    retornar resultado
+fin
+
+funcion limpiar(texto_)
+    retornar texto_.quitar_espacios()
+fin
+
+funcion cortar(texto_, n)
+    si longitud(texto_) <= n
+        retornar texto_
+    fin
+    retornar texto_.subtexto(0, n - 3) + "..."
+fin
+
+funcion iniciales(texto_)
+    variable palabras = texto_.separar()
+    variable resultado = ""
+    para cada palabra en palabras
+        si longitud(palabra) > 0
+            resultado = resultado + palabra.subtexto(0, 1).mayusculas()
+        fin
+    fin
+    retornar resultado
+fin
+
+funcion nombre_propio(texto_)
+    variable palabras = texto_.separar()
+    variable resultado = []
+    para cada palabra en palabras
+        si longitud(palabra) > 0
+            variable primera = palabra.subtexto(0, 1).mayusculas()
+            variable resto = palabra.subtexto(1).minusculas()
+            resultado.agregar(primera + resto)
+        fin
+    fin
+    retornar resultado.unir(" ")
+fin
+
+funcion formatear_numero(valor, decimales = 2)
+    variable redondeado = redondear(valor, decimales)
+    variable partes = texto(redondeado).separar(".")
+    variable enteros = partes[0]
+    variable resto = ""
+    variable signo = ""
+    si enteros.empieza_con("-")
+        signo = "-"
+        enteros = enteros.subtexto(1)
+    fin
+    variable agrupado = ""
+    variable contador = 0
+    variable i = longitud(enteros) - 1
+    mientras i >= 0
+        agrupado = enteros.subtexto(i, i + 1) + agrupado
+        contador = contador + 1
+        si contador mod 3 == 0 y i > 0
+            agrupado = "," + agrupado
+        fin
+        i = i - 1
+    fin
+    variable resultado = signo + agrupado
+    si longitud(partes) > 1
+        resto = partes[1]
+        resultado = resultado + "." + resto
+    fin
+    retornar resultado
+fin
+
+funcion separar_miles(texto_)
+    retornar formatear_numero(numero(texto_))
+fin
+
+funcion validar_correo(texto_)
+    retornar coincide(texto_, "^[\\w.+-]+@[\\w-]+\\.[\\w.]+$")
+fin
+
+funcion primeras_palabras(texto_, n)
+    variable palabras = texto_.separar()
+    variable resultado = []
+    variable i = 0
+    mientras i < n y i < longitud(palabras)
+        resultado.agregar(palabras[i])
+        i = i + 1
+    fin
+    retornar resultado.unir(" ")
+fin

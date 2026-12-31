@@ -1,0 +1,55 @@
+# rutas.codice - utilidades de rutas y archivos para Codice
+# Uso: importar "rutas" como rutas
+
+funcion absoluta(ruta)
+    retornar ruta_completa(ruta)
+fin
+
+funcion padre(ruta)
+    retornar carpeta_padre(ruta)
+fin
+
+funcion nombre(ruta)
+    retornar nombre_archivo(ruta)
+fin
+
+funcion extension(ruta)
+    retornar extension_archivo(ruta)
+fin
+
+funcion unir(a, b)
+    retornar combinar_ruta(a, b)
+fin
+
+funcion tamano(ruta)
+    retornar tamano_archivo(ruta)
+fin
+
+funcion existe(ruta)
+    si existe_archivo(ruta)
+        retornar verdadero
+    fin
+    retornar es_carpeta(ruta)
+fin
+
+funcion listar(ruta)
+    retornar listar_carpeta(ruta)
+fin
+
+funcion arbol(ruta)
+    retornar _arbol(ruta, "")
+fin
+
+funcion _arbol(ruta, prefijo)
+    variable salida = ""
+    para cada nombre en listar_carpeta(ruta)
+        variable hijo = combinar_ruta(ruta, nombre)
+        si es_carpeta(hijo)
+            salida = salida + prefijo + nombre + "/\n"
+            salida = salida + _arbol(hijo, prefijo + "  ")
+        sino
+            salida = salida + prefijo + nombre + "\n"
+        fin
+    fin
+    retornar salida
+fin

@@ -1,0 +1,4 @@
+importar "finanzas" como finanzas
+
+imprimir("Tasa anual:", finanzas.tasa_anual(0.05, 12))
+imprimir("Tasa mensual:", finanzas.tasa_mensual(0.05))

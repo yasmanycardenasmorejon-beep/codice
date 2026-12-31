@@ -1,0 +1,13 @@
+i = 0
+mientras i < 10
+    si i == 5
+        i = i + 1
+        continuar
+    fin
+    si i == 8
+        romper
+    fin
+    imprimir("i:", i)
+    i = i + 1
+fin
+imprimir("Fin de bucle")

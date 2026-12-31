@@ -1,0 +1,18 @@
+mi_sql = sql_conectar("prueba_sql_muchos.db")
+mi_sql.ejecutar("CREATE TABLE IF NOT EXISTS productos (id INTEGER PRIMARY KEY, nombre TEXT, precio REAL)")
+
+# Insertar muchos registros
+datos = [
+    [1, "Producto 1", 10.0],
+    [2, "Producto 2", 20.0],
+    [3, "Producto 3", 30.0],
+    [4, "Producto 4", 40.0],
+    [5, "Producto 5", 50.0],
+]
+mi_sql.muchos("INSERT INTO productos VALUES (?, ?, ?)", datos)
+
+resultados = mi_sql.consultar("SELECT * FROM productos")
+imprimir("Productos insertados:", resultados)
+imprimir("Filas afectadas:", mi_sql.filas_afectadas())
+
+mi_sql.cerrar()

@@ -1,0 +1,9 @@
+
+imprimir("Texto:", texto(42))
+imprimir("Entero:", entero(3.14))
+imprimir("Decimal:", decimal(42))
+imprimir("Logico:", logico(1))
+imprimir("Longitud:", longitud("Hola"))
+imprimir("Numero:", numero("123"))
+imprimir("Aleatorio:", aleatorio(1, 10))
+imprimir("Fecha actual:", fecha_actual())

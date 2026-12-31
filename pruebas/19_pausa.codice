@@ -1,0 +1,4 @@
+
+imprimir("Preparando pausa...")
+pausa(2)
+imprimir("Despues de pausa")

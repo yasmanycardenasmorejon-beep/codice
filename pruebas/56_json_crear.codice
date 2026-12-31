@@ -1,0 +1,9 @@
+
+data = {"nombre": "Ana", "edad": 25, "ciudad": "Madrid"}
+imprimir("JSON:", data)
+
+json_str = json_codificar(data)
+imprimir("Codificado:", json_str)
+
+data_decodificado = json_decodificar(json_str)
+imprimir("Decodificado:", data_decodificado)

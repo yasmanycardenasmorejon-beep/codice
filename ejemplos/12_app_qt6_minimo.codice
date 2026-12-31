@@ -1,0 +1,20 @@
+# Ejemplo qt6 mínimo para probar en el IDE (F5 para ejecutar).
+# Antes fallaba con: "No existe nada llamado 'qt_aplicacion'".
+# Ahora debes ver la ventana y el botón Salir (que usa qt.salir()).
+
+importar "qt6" como qt
+
+variable app = qt.aplicacion("Prueba qt6", 560, 170)
+
+variable etiqueta = qt.etiqueta(app, "Qt6 funciona en el IDE")
+qt.colocar(etiqueta, 30, 30)
+qt.dimensionar(etiqueta, 400, 30)
+
+variable boton = qt.boton(app, "Salir", funcion()
+    qt.salir()
+fin)
+qt.colocar(boton, 30, 90)
+qt.dimensionar(boton, 130, 32)
+
+qt.barra_estado(app, "Pulsa Salir para cerrar")
+qt.ejecutar(app)

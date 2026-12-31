@@ -1,0 +1,48 @@
+{
+  "Imprimir": {
+    "prefix": "imprimir",
+    "body": "imprimir(${1:\"${2:Hola, mundo!}\"})",
+    "description": "Imprime un valor"
+  },
+  "Variable": {
+    "prefix": "variable",
+    "body": "variable ${1:nombre} = ${2:valor}",
+    "description": "Declara una variable"
+  },
+  "Funcion": {
+    "prefix": "funcion",
+    "body": [
+      "funcion ${1:nombre}(${2})",
+      "    ${3}",
+      "fin"
+    ],
+    "description": "Define una funcion"
+  },
+  "Condicional": {
+    "prefix": "si",
+    "body": [
+      "si ${1:condicion}",
+      "    ${2}",
+      "fin"
+    ],
+    "description": "Crea un bloque si"
+  },
+  "Bucle para cada": {
+    "prefix": "para",
+    "body": [
+      "para cada ${1:elemento} en ${2:lista}",
+      "    ${3}",
+      "fin"
+    ],
+    "description": "Recorre los elementos de una lista"
+  },
+  "Bucle mientras": {
+    "prefix": "mientras",
+    "body": [
+      "mientras ${1:condicion}",
+      "    ${2}",
+      "fin"
+    ],
+    "description": "Crea un bucle mientras"
+  }
+}

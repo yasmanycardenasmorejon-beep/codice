@@ -1,0 +1,601 @@
+# Biblioteca de calculos avanzados para Codice
+# Se usa con:  importar "calculos" como calculos
+#
+# Incluye estadistica, analisis numerico, matrices y conversion de unidades.
+
+# ==================================================================
+# Estadistica
+# ==================================================================
+
+funcion media(datos)
+    variable total = 0
+    para cada x en datos
+        total = total + x
+    fin
+    si longitud(datos) == 0
+        retornar 0
+    fin
+    retornar total / longitud(datos)
+fin
+
+funcion mediana(datos)
+    variable ordenados = datos.copiar()
+    ordenados.ordenar()
+    variable n = longitud(ordenados)
+    si n == 0
+        retornar nulo
+    fin
+    si n mod 2 == 1
+        retornar ordenados[n div 2]
+    fin
+    retornar (ordenados[n div 2 - 1] + ordenados[n div 2]) / 2
+fin
+
+funcion moda(datos)
+    variable conteo = {}
+    para cada x en datos
+        si x en conteo
+            conteo[x] = conteo[x] + 1
+        sino
+            conteo[x] = 1
+        fin
+    fin
+    variable mejor = nulo
+    variable mayor = 0
+    para cada clave en conteo.claves()
+        si conteo[clave] > mayor
+            mayor = conteo[clave]
+            mejor = clave
+        fin
+    fin
+    retornar mejor
+fin
+
+funcion varianza(datos, poblacional = verdadero)
+    variable n = longitud(datos)
+    si n == 0
+        retornar 0
+    fin
+    variable m = media(datos)
+    variable suma = 0
+    para cada x en datos
+        suma = suma + (x - m) ^ 2
+    fin
+    si poblacional
+        retornar suma / n
+    fin
+    si n < 2
+        retornar 0
+    fin
+    retornar suma / (n - 1)
+fin
+
+funcion desviacion(datos, poblacional = verdadero)
+    retornar raiz(varianza(datos, poblacional))
+fin
+
+funcion amplitud(datos)
+    retornar maximo(datos) - minimo(datos)
+fin
+
+funcion percentil(datos, p)
+    variable ordenados = datos.copiar()
+    ordenados.ordenar()
+    variable n = longitud(ordenados)
+    si n == 0
+        retornar nulo
+    fin
+    variable posicion = (p / 100) * (n - 1)
+    variable inferior = entero(posicion)
+    variable fraccion = posicion - inferior
+    si inferior + 1 >= n
+        retornar ordenados[n - 1]
+    fin
+    retornar ordenados[inferior] + fraccion * (ordenados[inferior + 1] - ordenados[inferior])
+fin
+
+funcion cuartiles(datos)
+    retornar [percentil(datos, 25), percentil(datos, 50), percentil(datos, 75)]
+fin
+
+funcion covarianza(x, y)
+    variable n = longitud(x)
+    si n != longitud(y) o n < 2
+        retornar 0
+    fin
+    variable mx = media(x)
+    variable my = media(y)
+    variable suma = 0
+    variable i = 0
+    mientras i < n
+        suma = suma + (x[i] - mx) * (y[i] - my)
+        i = i + 1
+    fin
+    retornar suma / (n - 1)
+fin
+
+funcion correlacion(x, y)
+    variable dx = desviacion(x, falso)
+    variable dy = desviacion(y, falso)
+    si dx == 0 o dy == 0
+        retornar 0
+    fin
+    retornar covarianza(x, y) / (dx * dy)
+fin
+
+funcion regresion_lineal(x, y)
+    variable n = longitud(x)
+    variable mx = media(x)
+    variable my = media(y)
+    variable numerador = 0
+    variable denominador = 0
+    variable i = 0
+    mientras i < n
+        numerador = numerador + (x[i] - mx) * (y[i] - my)
+        denominador = denominador + (x[i] - mx) ^ 2
+        i = i + 1
+    fin
+    si denominador == 0
+        retornar {"pendiente": 0, "ordenada": my, "r": 0}
+    fin
+    variable pendiente = numerador / denominador
+    variable ordenada = my - pendiente * mx
+    variable r = correlacion(x, y)
+    retornar {"pendiente": pendiente, "ordenada": ordenada, "r": r}
+fin
+
+funcion media_geometrica(datos)
+    variable producto = 1
+    para cada x en datos
+        producto = producto * x
+    fin
+    retornar producto ^ (1 / longitud(datos))
+fin
+
+funcion media_armonica(datos)
+    variable suma = 0
+    para cada x en datos
+        suma = suma + 1 / x
+    fin
+    retornar longitud(datos) / suma
+fin
+
+# ==================================================================
+# Analisis numerico
+# ==================================================================
+
+funcion derivada(f, x, h = 0.0001)
+    retornar (f(x + h) - f(x - h)) / (2 * h)
+fin
+
+funcion integral(f, a, b, n = 1000)
+    variable h = (b - a) / n
+    variable suma = f(a) + f(b)
+    variable i = 1
+    mientras i < n
+        variable x = a + i * h
+        suma = suma + 2 * f(x)
+        i = i + 1
+    fin
+    retornar suma * h / 2
+fin
+
+funcion integral_simpson(f, a, b, n = 1000)
+    si n mod 2 == 1
+        n = n + 1
+    fin
+    variable h = (b - a) / n
+    variable suma = f(a) + f(b)
+    variable i = 1
+    mientras i < n
+        variable x = a + i * h
+        si i mod 2 == 0
+            suma = suma + 2 * f(x)
+        sino
+            suma = suma + 4 * f(x)
+        fin
+        i = i + 1
+    fin
+    retornar suma * h / 3
+fin
+
+funcion raiz_ecuacion(f, a, b, pasos = 200)
+    variable fa = f(a)
+    variable fb = f(b)
+    si fa * fb > 0
+        lanzar("No hay cambio de signo entre los extremos")
+    fin
+    variable i = 0
+    mientras i < pasos
+        variable medio = (a + b) / 2
+        variable fm = f(medio)
+        si absoluto(fm) < 0.0000001
+            retornar medio
+        fin
+        si fa * fm < 0
+            b = medio
+            fb = fm
+        sino
+            a = medio
+            fa = fm
+        fin
+        i = i + 1
+    fin
+    retornar (a + b) / 2
+fin
+
+funcion newton(f, x0, h = 0.0001, pasos = 100)
+    variable x = x0
+    variable i = 0
+    mientras i < pasos
+        variable derivada_fx = (f(x + h) - f(x - h)) / (2 * h)
+        si derivada_fx == 0
+            lanzar("La derivada es cero; no se puede continuar")
+        fin
+        variable siguiente = x - f(x) / derivada_fx
+        si absoluto(siguiente - x) < 0.0000001
+            retornar siguiente
+        fin
+        x = siguiente
+        i = i + 1
+    fin
+    retornar x
+fin
+
+funcion sumatoria(datos)
+    variable total = 0
+    para cada x en datos
+        total = total + x
+    fin
+    retornar total
+fin
+
+funcion productoria(datos)
+    variable total = 1
+    para cada x en datos
+        total = total * x
+    fin
+    retornar total
+fin
+
+# ==================================================================
+# Matrices (listas de listas)
+# ==================================================================
+
+funcion matriz(filas, columnas, valor = 0)
+    variable resultado = []
+    variable i = 0
+    mientras i < filas
+        variable fila = []
+        variable j = 0
+        mientras j < columnas
+            fila.agregar(valor)
+            j = j + 1
+        fin
+        resultado.agregar(fila)
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_identidad(n)
+    retornar _identidad(n)
+fin
+
+funcion _identidad(n)
+    variable resultado = []
+    variable i = 0
+    mientras i < n
+        variable fila = []
+        variable j = 0
+        mientras j < n
+            si i == j
+                fila.agregar(1)
+            sino
+                fila.agregar(0)
+            fin
+            j = j + 1
+        fin
+        resultado.agregar(fila)
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_filas(m)
+    retornar longitud(m)
+fin
+
+funcion matriz_columnas(m)
+    si longitud(m) == 0
+        retornar 0
+    fin
+    retornar longitud(m[0])
+fin
+
+funcion matriz_transpuesta(m)
+    variable filas = longitud(m)
+    variable columnas = matriz_columnas(m)
+    variable resultado = []
+    variable j = 0
+    mientras j < columnas
+        variable fila = []
+        variable i = 0
+        mientras i < filas
+            fila.agregar(m[i][j])
+            i = i + 1
+        fin
+        resultado.agregar(fila)
+        j = j + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_sumar(a, b)
+    variable resultado = []
+    variable i = 0
+    mientras i < longitud(a)
+        variable fila = []
+        variable j = 0
+        mientras j < longitud(a[i])
+            fila.agregar(a[i][j] + b[i][j])
+            j = j + 1
+        fin
+        resultado.agregar(fila)
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_restar(a, b)
+    variable resultado = []
+    variable i = 0
+    mientras i < longitud(a)
+        variable fila = []
+        variable j = 0
+        mientras j < longitud(a[i])
+            fila.agregar(a[i][j] - b[i][j])
+            j = j + 1
+        fin
+        resultado.agregar(fila)
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_escalar(m, k)
+    variable resultado = []
+    para cada fila en m
+        variable nueva = []
+        para cada valor en fila
+            nueva.agregar(valor * k)
+        fin
+        resultado.agregar(nueva)
+    fin
+    retornar resultado
+fin
+
+funcion matriz_multiplicar(a, b)
+    variable filas = longitud(a)
+    variable columnas = matriz_columnas(b)
+    variable comunes = matriz_columnas(a)
+    variable resultado = []
+    variable i = 0
+    mientras i < filas
+        variable fila = []
+        variable j = 0
+        mientras j < columnas
+            variable suma = 0
+            variable k = 0
+            mientras k < comunes
+                suma = suma + a[i][k] * b[k][j]
+                k = k + 1
+            fin
+            fila.agregar(suma)
+            j = j + 1
+        fin
+        resultado.agregar(fila)
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_menor(m, fila, columna)
+    variable resultado = []
+    variable i = 0
+    mientras i < longitud(m)
+        si i != fila
+            variable nueva = []
+            variable j = 0
+            mientras j < longitud(m[i])
+                si j != columna
+                    nueva.agregar(m[i][j])
+                fin
+                j = j + 1
+            fin
+            resultado.agregar(nueva)
+        fin
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_determinante(m)
+    variable n = longitud(m)
+    si n == 1
+        retornar m[0][0]
+    fin
+    si n == 2
+        retornar m[0][0] * m[1][1] - m[0][1] * m[1][0]
+    fin
+    variable det = 0
+    variable j = 0
+    mientras j < n
+        variable signo = 1
+        si j mod 2 == 1
+            signo = -1
+        fin
+        det = det + signo * m[0][j] * matriz_determinante(matriz_menor(m, 0, j))
+        j = j + 1
+    fin
+    retornar det
+fin
+
+funcion matriz_inversa(m)
+    variable n = longitud(m)
+    variable a = []
+    variable i = 0
+    mientras i < n
+        variable fila = []
+        variable j = 0
+        mientras j < n
+            fila.agregar(m[i][j])
+            j = j + 1
+        fin
+        j = 0
+        mientras j < n
+            si i == j
+                fila.agregar(1)
+            sino
+                fila.agregar(0)
+            fin
+            j = j + 1
+        fin
+        a.agregar(fila)
+        i = i + 1
+    fin
+
+    variable columna = 0
+    mientras columna < n
+        variable pivote = columna
+        variable i = columna
+        mientras i < n
+            si absoluto(a[i][columna]) > absoluto(a[pivote][columna])
+                pivote = i
+            fin
+            i = i + 1
+        fin
+        si a[pivote][columna] == 0
+            lanzar("La matriz no tiene inversa")
+        fin
+        si pivote != columna
+            variable temporal = a[columna]
+            a[columna] = a[pivote]
+            a[pivote] = temporal
+        fin
+        variable divisor = a[columna][columna]
+        variable j = 0
+        mientras j < 2 * n
+            a[columna][j] = a[columna][j] / divisor
+            j = j + 1
+        fin
+        variable i = 0
+        mientras i < n
+            si i != columna
+                variable factor = a[i][columna]
+                variable j = 0
+                mientras j < 2 * n
+                    a[i][j] = a[i][j] - factor * a[columna][j]
+                    j = j + 1
+                fin
+            fin
+            i = i + 1
+        fin
+        columna = columna + 1
+    fin
+
+    variable resultado = []
+    variable i = 0
+    mientras i < n
+        variable fila = []
+        variable j = n
+        mientras j < 2 * n
+            fila.agregar(a[i][j])
+            j = j + 1
+        fin
+        resultado.agregar(fila)
+        i = i + 1
+    fin
+    retornar resultado
+fin
+
+funcion matriz_texto(m)
+    variable lineas = []
+    para cada fila en m
+        variable celdas = []
+        para cada valor en fila
+            celdas.agregar(texto(redondear(valor, 6)))
+        fin
+        lineas.agregar(celdas.unir("  "))
+    fin
+    retornar lineas.unir("\n")
+fin
+
+# ==================================================================
+# Conversion de unidades
+# ==================================================================
+
+variable factores_longitud = {
+    "mm": 0.001, "cm": 0.01, "m": 1, "km": 1000,
+    "pulgada": 0.0254, "pg": 0.0254, "pie": 0.3048, "ft": 0.3048,
+    "yarda": 0.9144, "yd": 0.9144, "milla": 1609.344, "mi": 1609.344,
+}
+
+variable factores_masa = {
+    "mg": 0.000001, "g": 0.001, "kg": 1, "t": 1000, "tonelada": 1000,
+    "oz": 0.0283495, "onza": 0.0283495, "lb": 0.453592, "libra": 0.453592,
+}
+
+variable factores_volumen = {
+    "ml": 0.001, "l": 1, "lt": 1, "litro": 1, "m3": 1000,
+    "galon": 3.78541, "gal": 3.78541, "taza": 0.236588, "pinta": 0.473176,
+}
+
+variable factores_tiempo = {
+    "segundo": 1, "s": 1, "minuto": 60, "min": 60, "hora": 3600, "h": 3600,
+    "dia": 86400, "semana": 604800, "mes": 2629800, "anio": 31557600,
+}
+
+variable factores_velocidad = {
+    "m/s": 1, "km/h": 0.277778, "mph": 0.44704, "nudo": 0.514444,
+}
+
+variable factores_datos = {
+    "b": 1, "byte": 1, "bytes": 1, "kb": 1024, "mb": 1048576,
+    "gb": 1073741824, "tb": 1099511627776,
+}
+
+variable factores_presion = {
+    "pa": 1, "kpa": 1000, "bar": 100000, "psi": 6894.76, "atm": 101325,
+}
+
+funcion convertir_temperatura(valor, de, a)
+    variable celsius = valor
+    si de == "f"
+        celsius = (valor - 32) * 5 / 9
+    sino si de == "k"
+        celsius = valor - 273.15
+    fin
+    si a == "c"
+        retornar celsius
+    fin
+    si a == "f"
+        retornar celsius * 9 / 5 + 32
+    fin
+    retornar celsius + 273.15
+fin
+
+funcion convertir(valor, de, a)
+    variable tablas = [factores_longitud, factores_masa, factores_volumen,
+                       factores_tiempo, factores_velocidad, factores_datos,
+                       factores_presion]
+    para cada tabla en tablas
+        si de en tabla y a en tabla
+            retornar valor * tabla[de] / tabla[a]
+        fin
+    fin
+    si (de == "c" o de == "f" o de == "k") y (a == "c" o a == "f" o a == "k")
+        retornar convertir_temperatura(valor, de, a)
+    fin
+    lanzar("No se reconocen las unidades '" + de + "' o '" + a + "'")
+fin

@@ -1,0 +1,5 @@
+
+# Leer un archivo de ejemplo
+contenido = leer("ejemplos/01_hola_mundo.codice")
+imprimir("Contenido del archivo leido:")
+imprimir(contenido)

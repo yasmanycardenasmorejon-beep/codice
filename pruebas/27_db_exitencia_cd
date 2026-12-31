@@ -1,0 +1,16 @@
+
+-- Prueba de creacion y cierre de conexion SQL
+sql = sql_conectar(":memory:")
+imprimir("Conexion a memoria exitosa")
+
+sql.ejecutar("CREATE TABLE test (id INTEGER PRIMARY KEY, valor TEXT)")
+imprimir("Tabla creada")
+
+sql.ejecutar("INSERT INTO test VALUES (1, 'hola')")
+imprimir("Inserto datos")
+
+resultados = sql.consultar("SELECT * FROM test")
+imprimir("Consulta:", resultados)
+
+sql.cerrar()
+imprimir("Conexion cerrada")

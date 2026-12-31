@@ -1,0 +1,5 @@
+
+g = grafica("Ventas")
+imprimir("Grafica creada:", g)
+imprimir("Título:", g.titulo())
+imprimir("Tipo:", g.tipo())

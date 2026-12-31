@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build_linux/
+dist_linux/
+extensiones/vscode-codice/runtime/
+extensiones/vscode-codice/release/
+proyectos/
+.venv/
+venv/
+*.log
+errores.log
+Instaladores-Codice-*.zip
+*.vsix
+dist/
+build/

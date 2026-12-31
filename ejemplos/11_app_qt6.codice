@@ -1,0 +1,47 @@
+importar "qt6" como qt
+
+variable app = qt.aplicacion("Mi app Qt6", 640, 460)
+
+qt.menu(app, "Archivo")
+qt.opcion_menu(app, "Archivo", "Salir", funcion()
+    qt.salir()
+fin)
+
+variable etiqueta = qt.etiqueta(app, "Hola desde Qt6")
+qt.colocar(etiqueta, 40, 30)
+qt.dimensionar(etiqueta, 300, 30)
+
+variable campo = qt.campo(app, "Escribe algo")
+qt.colocar(campo, 40, 80)
+qt.dimensionar(campo, 220, 28)
+
+variable boton = qt.boton(app, "Saludar", funcion()
+    qt.mensaje(app, "Qt6", "Hola, " + qt.texto_de(campo))
+fin)
+qt.colocar(boton, 40, 130)
+qt.dimensionar(boton, 130, 32)
+
+variable casilla = qt.casilla(app, "Aceptar", funcion()
+    qt.mensaje(app, "Estado", texto(qt.verificar(casilla)))
+fin)
+qt.colocar(casilla, 40, 180)
+qt.dimensionar(casilla, 140, 26)
+
+variable tabla = qt.tabla(app, ["Nombre", "Edad"])
+qt.colocar(tabla, 40, 230)
+qt.dimensionar(tabla, 300, 120)
+qt.tabla_agregar(tabla, ["Ana", 30])
+qt.tabla_agregar(tabla, ["Luis", 25])
+
+variable barra = qt.barra(app, 100, 40)
+qt.colocar(barra, 40, 370)
+qt.dimensionar(barra, 300, 20)
+
+variable escala = qt.escala(app, 0, 100, funcion()
+    qt.establecer(barra, qt.texto_de(escala))
+fin)
+qt.colocar(escala, 40, 400)
+qt.dimensionar(escala, 300, 24)
+
+qt.barra_estado(app, "Listo")
+qt.ejecutar(app)

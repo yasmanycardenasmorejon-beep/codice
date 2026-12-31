@@ -1,0 +1,17 @@
+
+# Crear archivo de prueba
+escribir("prueba_sistema.txt", "Hola desde Codice
+")
+imprimir("Archivo creado")
+
+# Leer archivo
+contenido = leer("prueba_sistema.txt")
+imprimir("Contenido:", contenido)
+
+# Comprobar existencia
+existe = archivo_existe("prueba_sistema.txt")
+imprimir("Existe:", existe)
+
+# Eliminar
+eliminar_ruta("prueba_sistema.txt")
+imprimir("Archivo eliminado")

@@ -1,0 +1,131 @@
+# Biblioteca de comandos del sistema para Codice
+# Se usa con:  importar "comandos" como terminal
+#
+# Incluye los comandos de la terminal de Codice para usarlos dentro de
+# programas: cambiar de directorio, listar, buscar archivos y ver archivos.
+
+funcion ruta()
+    retornar ruta_actual()
+fin
+
+funcion cambiar(directorio)
+    retornar cambiar_carpeta(directorio)
+fin
+
+funcion listar(directorio = ".")
+    retornar listar_carpeta(directorio)
+fin
+
+funcion buscar(nombre, raiz = ".")
+    retornar buscar_archivos(nombre, raiz)
+fin
+
+funcion ver(archivo)
+    retornar leer_archivo(archivo)
+fin
+
+funcion nombre_plataforma()
+    retornar plataforma()
+fin
+
+funcion ejecutar_orden(comando)
+    retornar ejecutar(comando)
+fin
+
+funcion equivalencias()
+    retornar {
+        "listar": {"windows": "dir", "linux": "ls", "macos": "ls"},
+        "limpiar": {"windows": "cls", "linux": "clear", "macos": "clear"},
+        "ver": {"windows": "type", "linux": "cat", "macos": "cat"},
+        "copiar": {"windows": "copy", "linux": "cp", "macos": "cp"},
+        "mover": {"windows": "move", "linux": "mv", "macos": "mv"},
+        "crear_carpeta": {"windows": "mkdir", "linux": "mkdir", "macos": "mkdir"},
+        "eliminar": {"windows": "del", "linux": "rm", "macos": "rm"},
+        "ruta": {"windows": "cd", "linux": "pwd", "macos": "pwd"},
+        "buscar": {"windows": "where", "linux": "find", "macos": "find"},
+        "ls": {"windows": "dir", "linux": "ls", "macos": "ls"},
+        "dir": {"windows": "dir", "linux": "ls", "macos": "ls"},
+        "cat": {"windows": "type", "linux": "cat", "macos": "cat"},
+        "type": {"windows": "type", "linux": "cat", "macos": "cat"},
+        "cp": {"windows": "copy", "linux": "cp", "macos": "cp"},
+        "copy": {"windows": "copy", "linux": "cp", "macos": "cp"},
+        "mv": {"windows": "move", "linux": "mv", "macos": "mv"},
+        "move": {"windows": "move", "linux": "mv", "macos": "mv"},
+        "rm": {"windows": "del", "linux": "rm", "macos": "rm"},
+        "del": {"windows": "del", "linux": "rm", "macos": "rm"},
+        "mkdir": {"windows": "mkdir", "linux": "mkdir", "macos": "mkdir"},
+        "pwd": {"windows": "cd", "linux": "pwd", "macos": "pwd"},
+        "cd": {"windows": "cd", "linux": "cd", "macos": "cd"},
+        "clear": {"windows": "cls", "linux": "clear", "macos": "clear"},
+        "cls": {"windows": "cls", "linux": "clear", "macos": "clear"},
+        "whoami": {"windows": "whoami", "linux": "whoami", "macos": "whoami"},
+        "date": {"windows": "date", "linux": "date", "macos": "date"},
+        "echo": {"windows": "echo", "linux": "echo", "macos": "echo"},
+        "help": {"windows": "help", "linux": "help", "macos": "help"},
+        "exit": {"windows": "exit", "linux": "exit", "macos": "exit"},
+        "find": {"windows": "where", "linux": "find", "macos": "find"},
+        "where": {"windows": "where", "linux": "find", "macos": "find"}
+    }
+fin
+
+# Referencia de los comandos internos de Bash. Codice no los ejecuta como
+# bash, pero los lista y permite usar los equivalentes nativos del sistema.
+funcion comandos_bash()
+    retornar [
+        "alias", "bg", "bind", "break", "builtin", "caller", "cd", "command",
+        "compgen", "complete", "compopt", "continue", "coproc", "declare",
+        "dirs", "disown", "echo", "enable", "eval", "exec", "exit", "export",
+        "false", "fc", "fg", "getopts", "hash", "history", "jobs", "kill",
+        "let", "local", "logout", "mapfile", "popd", "printf", "pushd", "pwd",
+        "read", "readarray", "readonly", "return", "select", "set", "shift",
+        "shopt", "source", "suspend", "test", "time", "times", "trap", "true",
+        "type", "typeset", "ulimit", "umask", "unalias", "unset", "wait",
+        "help", "variables"
+    ]
+fin
+
+funcion comando_nativo(comando)
+    variable tabla = equivalencias()
+    si no tabla.tiene(comando)
+        retornar ""
+    fin
+    variable fila = tabla[comando]
+    retornar fila[plataforma()]
+fin
+
+funcion ejecutar_bash(comando, argumentos = [])
+    variable nativo = comando_nativo(comando)
+    si nativo == ""
+        retornar "Comando de Bash no mapeado: " + comando
+    fin
+    variable orden = nativo
+    para cada argumento en argumentos
+        orden = orden + " " + argumento
+    fin
+    retornar ejecutar(orden)
+fin
+
+
+# Lista en espanol de los comandos y temas expuestos por "ayuda bash".
+funcion comandos_espanol()
+    retornar [
+        "alias", "fondo", "enlazar_tecla", "romper", "interno", "llamante",
+        "cambiar", "comando", "completar", "completar_comando",
+        "opciones_completar", "seguir", "coproceso", "declarar",
+        "directorios", "desatender", "escribir", "habilitar", "evaluar",
+        "ejecutar_en", "salir", "exportar", "falso", "repetir",
+        "primer_plano", "opciones", "huella", "historial", "tareas", "matar",
+        "calcular", "local", "cerrar_sesion", "leer_arreglo",
+        "salir_carpeta", "imprimir_formateado", "entrar_carpeta", "ruta",
+        "leer_entrada", "leer_lista", "solo_lectura", "retornar",
+        "seleccionar", "configurar", "desplazar", "opciones_shell",
+        "ejecutar_script", "pausar", "probar", "medir", "medir_tiempos",
+        "senal", "verdadero", "tipo_comando", "declarar_variable", "limite",
+        "mascara", "quitar_alias", "quitar_variable", "esperar_proceso",
+        "ayuda", "variables", "dormir", "tocar", "principio", "final",
+        "contar", "ordenar", "unico", "buscar_texto", "buscar_archivo",
+        "ubicar", "entorno", "nombre_sistema", "espacio", "tamanio_carpeta",
+        "enviar_ping", "descargar_url", "descargar_archivo",
+        "cambiar_permisos", "enlazar", "eliminar_carpeta"
+    ]
+fin

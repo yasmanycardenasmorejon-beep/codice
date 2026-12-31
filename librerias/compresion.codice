@@ -1,0 +1,14 @@
+# Biblioteca de compresion ZIP para Codice
+# Se usa con:  importar "compresion" como compresion
+
+funcion comprimir_zip(archivos, destino)
+    retornar comprimir(archivos, destino)
+fin
+
+funcion descomprimir_zip(origen, destino)
+    retornar descomprimir(origen, destino)
+fin
+
+funcion contenido_zip(origen)
+    retornar listar_zip(origen)
+fin

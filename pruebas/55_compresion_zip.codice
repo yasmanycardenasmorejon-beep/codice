@@ -1,0 +1,20 @@
+
+# Crear archivo de prueba
+escribir("prueba_compress.txt", "Hola mundo de prueba")
+imprimir("Archivo creado")
+
+# Comprimir
+comprimir("prueba_compress.txt", "prueba_compress.zip")
+imprimir("Archivo comprimido")
+
+# Descomprimir
+descomprimir("prueba_compress.zip", ".")
+imprimir("Archivo descomprimido")
+
+# Verificar
+existe = archivo_existe("prueba_compress.txt")
+imprimir("Archivo existe después de operaciones:", existe)
+
+# Limpiar
+eliminar_ruta("prueba_compress.txt")
+eliminar_ruta("prueba_compress.zip")

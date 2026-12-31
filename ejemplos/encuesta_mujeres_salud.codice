@@ -1,0 +1,167 @@
+# ============================================================
+# Encuesta: Mujeres y Salud
+# Programa de consola en lenguaje Codice.
+# Registra las respuestas de un grupo de personas y calcula
+# la MODA (el valor que mas se repite) de cada pregunta.
+#
+# Ejecutar:  codice.exe encuesta_mujeres_salud.codice
+# (o abrirlo en CodiceIDE y pulsar F5)
+# ============================================================
+
+importar "datos_json" como json
+
+# ---------- preguntas y opciones validas ----------
+variable preguntas = [
+    {"clave": "ejercicio", "texto": "Con que frecuencia realiza ejercicio fisico?",
+     "opciones": ["nunca", "a veces", "frecuente"]},
+    {"clave": "sueno", "texto": "Cuantas horas duerme por noche?",
+     "opciones": ["menos de 6", "6 a 8", "mas de 8"]},
+    {"clave": "chequeo", "texto": "Se hizo un chequeo medico en el ultimo anio?",
+     "opciones": ["si", "no"]},
+    {"clave": "estres", "texto": "Como califica su nivel de estres?",
+     "opciones": ["bajo", "medio", "alto"]},
+]
+
+# ---------- funcion: pedir una opcion valida ----------
+funcion pedir_opcion(texto_pregunta, opciones)
+    imprimir("")
+    imprimir(texto_pregunta)
+    variable i = 0
+    mientras i < longitud(opciones)
+        imprimir("  " + texto(i + 1) + ") " + opciones[i])
+        i = i + 1
+    fin
+    variable respuesta = ""
+    mientras verdadero
+        respuesta = leer("Escriba la opcion: ").minusculas()
+        si respuesta en opciones
+            retornar respuesta
+        fin
+        imprimir("Opcion no valida. Intente de nuevo.")
+    fin
+fin
+
+# ---------- funcion: pedir la edad ----------
+funcion pedir_edad()
+    mientras verdadero
+        variable entrada = leer("Edad (en anios): ")
+        intentar
+            variable edad = entero(numero(entrada))
+            si edad > 0 y edad < 120
+                retornar edad
+            fin
+            imprimir("Escriba una edad entre 1 y 119.")
+        atrapar e
+            imprimir("Eso no es un numero. Intente de nuevo.")
+        fin
+    fin
+fin
+
+# ---------- funcion: calcular la moda ----------
+# Devuelve una lista con el o los valores mas frecuentes
+# (si hay empate, devuelve todos los empatados).
+funcion moda(valores)
+    variable conteos = {}
+    para cada v en valores
+        si v en conteos.claves()
+            conteos[v] = conteos[v] + 1
+        sino
+            conteos[v] = 1
+        fin
+    fin
+    variable maximo = 0
+    para cada clave en conteos.claves()
+        si conteos[clave] > maximo
+            maximo = conteos[clave]
+        fin
+    fin
+    variable modas = []
+    para cada clave en conteos.claves()
+        si conteos[clave] == maximo
+            modas.agregar(clave)
+        fin
+    fin
+    retornar modas
+fin
+
+# ---------- funcion: informe de una pregunta ----------
+funcion informar(titulo, valores)
+    imprimir("")
+    imprimir("--- " + titulo + " ---")
+    variable conteos = {}
+    para cada v en valores
+        si v en conteos.claves()
+            conteos[v] = conteos[v] + 1
+        sino
+            conteos[v] = 1
+        fin
+    fin
+    para cada clave en conteos.claves()
+        variable porcentaje = entero(conteos[clave] * 100 / longitud(valores))
+        imprimir("  " + texto(clave) + ": " + texto(conteos[clave]) +
+                 " persona(s) (" + texto(porcentaje) + "%)")
+    fin
+    variable m = moda(valores)
+    imprimir("  MODA: " + m.unir(" y ") + " (empate incluido si lo hay)")
+fin
+
+# ============================================================
+# Programa principal
+# ============================================================
+imprimir("==============================================")
+imprimir("   ENCUESTA ANONIMA: MUJERES Y SALUD")
+imprimir("==============================================")
+imprimir("Responda con honestidad. No se piden nombres.")
+
+variable personas = []
+variable seguir = verdadero
+
+mientras seguir
+    imprimir("")
+    imprimir("=== Persona " + texto(longitud(personas) + 1) + " ===")
+    variable persona = {}
+    persona["edad"] = pedir_edad()
+    para cada p en preguntas
+        persona[p["clave"]] = pedir_opcion(p["texto"], p["opciones"])
+    fin
+    personas.agregar(persona)
+    imprimir("Registrada. Van " + texto(longitud(personas)) + " persona(s).")
+    variable otra = leer("Registrar otra persona? (s/n): ").minusculas()
+    si otra != "s"
+        seguir = falso
+    fin
+fin
+
+# ---------- resultados ----------
+si longitud(personas) == 0
+    imprimir("No se registro ninguna persona. No hay moda que calcular.")
+sino
+    imprimir("")
+    imprimir("==============================================")
+    imprimir("   RESULTADOS DEL GRUPO (" + texto(longitud(personas)) + " personas)")
+    imprimir("==============================================")
+
+    # Moda de la edad
+    variable edades = []
+    para cada p en personas
+        edades.agregar(p["edad"])
+    fin
+    informar("Edad", edades)
+
+    # Moda de cada pregunta de salud
+    para cada p en preguntas
+        variable valores = []
+        para cada persona en personas
+            valores.agregar(persona[p["clave"]])
+        fin
+        informar(p["texto"], valores)
+    fin
+
+    # Guardar los datos para uso posterior
+    escribir_archivo("encuesta_datos.json", json_codificar(personas))
+    imprimir("")
+    imprimir("Datos guardados en encuesta_datos.json")
+fin
+
+imprimir("")
+imprimir("Gracias por participar. La salud importa.")

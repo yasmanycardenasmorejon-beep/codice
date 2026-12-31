@@ -1,0 +1,6 @@
+# Generado con Codice Designer
+importar "escritorio" como esc
+
+variable app = esc.aplicacion("Mi aplicacion", 560, 400)
+
+esc.ejecutar(app)

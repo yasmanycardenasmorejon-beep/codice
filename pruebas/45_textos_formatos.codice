@@ -1,0 +1,4 @@
+
+imprimir("Texto simple:", texto("Hola"))
+imprimir("Texto de numero:", texto(42))
+imprimir("Texto de logico:", texto(verdadero))

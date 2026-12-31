@@ -1,0 +1,8 @@
+
+rep = informe("Reporte de Clientes")
+campo("id", 1)
+campo("nombre", "Ana")
+campo("edad", 25)
+campo("ciudad", "Madrid")
+
+imprimir("Campo creado:", campo("nombre"))

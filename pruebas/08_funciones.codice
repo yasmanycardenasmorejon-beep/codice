@@ -1,0 +1,11 @@
+
+funcion sumar(a, b)
+    retornar a + b
+fin
+
+funcion mostrar_mensaje(nombre)
+    imprimir("Hola, ", nombre)
+fin
+
+imprimir("Suma:", sumar(5, 3))
+mostrar_mensaje("Yasmany")

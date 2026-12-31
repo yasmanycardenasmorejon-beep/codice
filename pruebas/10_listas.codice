@@ -1,0 +1,10 @@
+
+variable lista1 = [1, 2, 3, 4, 5]
+imprimir("Lista1:", lista1)
+imprimir("Longitud:", longitud(lista1))
+imprimir("Primer elemento:", primer(lista1))
+imprimir("Ultimo elemento:", ultimo(lista1))
+imprimir("Sublista:", sublista(lista1, 0, 3))
+
+lista1[0] = 100
+imprimir("Despues de modificar:", lista1)

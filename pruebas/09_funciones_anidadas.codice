@@ -1,0 +1,9 @@
+
+funcion area_triangulo(base, altura)
+    funcion calcular(base, altura)
+        retornar (base * altura) / 2
+    fin
+    retornar calcular(base, altura)
+fin
+
+imprimir("Area:", area_triangulo(10, 5))

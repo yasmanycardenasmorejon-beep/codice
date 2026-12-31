@@ -1,0 +1,8 @@
+
+variable contador = 0
+variable suma = 0
+mientras contador < 5
+    suma = suma + contador
+    contador = contador + 1
+fin
+imprimir("Suma:", suma)

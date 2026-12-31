@@ -1,0 +1,9 @@
+
+persona = {"nombre": "Ana", "edad": 25, "ciudad": "Madrid"}
+imprimir("Persona:", persona)
+imprimir("Nombre:", persona["nombre"])
+imprimir("Claves:", claves(persona))
+imprimir("Valores:", valores(persona))
+
+persona["edad"] = 26
+imprimir("Edad actualizada:", persona["edad"])

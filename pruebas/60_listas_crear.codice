@@ -1,0 +1,6 @@
+importar "listas" como listas
+
+a = [1, 2, 3, 4, 5]
+imprimir("Lista a:", a)
+imprimir("Coordenadas:", listas.coordenadas(a))
+imprimir("Dimensiones:", listas.dimensiones(a))

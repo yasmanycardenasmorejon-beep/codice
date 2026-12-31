@@ -1,0 +1,11 @@
+mi_sql = sql_conectar("prueba_sql.db")
+imprimir("Conexion exitosa")
+
+mi_sql.ejecutar("CREATE TABLE IF NOT EXISTS productos (id INTEGER PRIMARY KEY, nombre TEXT, precio REAL)")
+imprimir("Tabla productos creada")
+
+mi_sql.ejecutar("CREATE TABLE IF NOT EXISTS clientes (id INTEGER PRIMARY KEY, nombre TEXT, email TEXT)")
+imprimir("Tabla clientes creada")
+
+mi_sql.cerrar()
+imprimir("Tablas creadas y conexion cerrada")

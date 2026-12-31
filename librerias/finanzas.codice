@@ -1,0 +1,156 @@
+# Libreria financiera para Codice (util para contadores)
+# Se usa con:  importar "finanzas" como finanzas
+
+funcion iva(monto, tasa = 0.16)
+    retornar monto * tasa
+fin
+
+funcion precio_con_iva(precio, tasa = 0.16)
+    retornar precio * (1 + tasa)
+fin
+
+funcion precio_sin_iva(precio, tasa = 0.16)
+    retornar precio / (1 + tasa)
+fin
+
+funcion retencion_iva(monto, tasa = 0.10)
+    retornar monto * tasa
+fin
+
+funcion descuento(precio, porcentaje)
+    retornar precio * (1 - porcentaje / 100)
+fin
+
+funcion incremento(precio, porcentaje)
+    retornar precio * (1 + porcentaje / 100)
+fin
+
+funcion utilidad(precio, costo)
+    retornar precio - costo
+fin
+
+funcion margen(precio, costo)
+    si precio == 0
+        retornar 0
+    fin
+    retornar (precio - costo) / precio * 100
+fin
+
+funcion punto_equilibrio(costos_fijos, costo_unitario, precio)
+    variable diferencia = precio - costo_unitario
+    si diferencia == 0
+        retornar 0
+    fin
+    retornar costos_fijos / diferencia
+fin
+
+funcion interes_simple(capital, tasa_anual, tiempo_anios)
+    retornar capital * tasa_anual * tiempo_anios
+fin
+
+funcion interes_compuesto(capital, tasa_anual, tiempo_anios, capitalizaciones = 1)
+    variable factor = 1 + tasa_anual / capitalizaciones
+    retornar capital * factor ^ (capitalizaciones * tiempo_anios) - capital
+fin
+
+funcion monto_compuesto(capital, tasa_anual, tiempo_anios, capitalizaciones = 1)
+    variable factor = 1 + tasa_anual / capitalizaciones
+    retornar capital * factor ^ (capitalizaciones * tiempo_anios)
+fin
+
+funcion tasa_efectiva_anual(tasa_nominal, capitalizaciones)
+    variable factor = 1 + tasa_nominal / capitalizaciones
+    retornar factor ^ capitalizaciones - 1
+fin
+
+funcion van(flujos, tasa)
+    variable total = 0
+    variable i = 0
+    para cada flujo en flujos
+        total = total + flujo / (1 + tasa) ^ i
+        i = i + 1
+    fin
+    retornar total
+fin
+
+funcion tir(flujos)
+    variable bajo = -0.9999
+    variable alto = 10.0
+    variable i = 0
+    mientras i < 200
+        variable medio = (bajo + alto) / 2
+        variable valor = van(flujos, medio)
+        si absoluto(valor) < 0.000001
+            retornar medio
+        fin
+        si valor > 0
+            bajo = medio
+        sino
+            alto = medio
+        fin
+        i = i + 1
+    fin
+    retornar (bajo + alto) / 2
+fin
+
+funcion pago_prestamo(prestamo, tasa_anual, pagos)
+    variable tasa = tasa_anual / 12
+    si tasa == 0
+        retornar prestamo / pagos
+    fin
+    variable factor = (1 + tasa) ^ pagos
+    retornar prestamo * tasa * factor / (factor - 1)
+fin
+
+funcion amortizacion(prestamo, tasa_anual, pagos)
+    variable tasa = tasa_anual / 12
+    variable cuota = pago_prestamo(prestamo, tasa_anual, pagos)
+    variable saldo = prestamo
+    variable tabla = []
+    variable i = 1
+    mientras i <= pagos
+        variable interes = saldo * tasa
+        variable capital = cuota - interes
+        saldo = saldo - capital
+        si saldo < 0
+            saldo = 0
+        fin
+        tabla.agregar({
+            "pago": i,
+            "cuota": redondear(cuota, 2),
+            "interes": redondear(interes, 2),
+            "capital": redondear(capital, 2),
+            "saldo": redondear(saldo, 2),
+        })
+        i = i + 1
+    fin
+    retornar tabla
+fin
+
+funcion salario_por_hora(salario_mensual, horas_semanales, semanas = 4.33)
+    retornar salario_mensual / (horas_semanales * semanas)
+fin
+
+funcion salario_diario(salario_mensual)
+    retornar salario_mensual / 30
+fin
+
+funcion costo_total(costo_unitario, cantidad, iva_porcentaje = 16)
+    variable subtotal = costo_unitario * cantidad
+    retornar precio_con_iva(subtotal, iva_porcentaje / 100)
+fin
+
+funcion utilidad_neta(ingresos, costos, impuestos)
+    retornar ingresos - costos - impuestos
+fin
+
+# Tasas de interes: alias y conversion mensual
+
+funcion tasa_anual(tasa_nominal, capitalizaciones)
+    retornar tasa_efectiva_anual(tasa_nominal, capitalizaciones)
+fin
+
+funcion tasa_mensual(tasa_anual)
+    variable factor = 1 + tasa_anual
+    retornar factor ^ (1 / 12) - 1
+fin
