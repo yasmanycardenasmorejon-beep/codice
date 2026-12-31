@@ -104,6 +104,8 @@ Consulta `LICENSE` (copia de `LICENCIA_SEMILIBRE.txt`). Para una licencia comerc
 
 ## Contribuir
 
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo completo.
+
 1. Abre un issue describiendo la versión, el sistema operativo, el comando y un archivo mínimo que reproduzca el problema.
 2. Para cambios, abre un pull request con pruebas cuando aplique.
 3. No incluyas tokens, contraseñas, claves privadas ni binarios enormes en el repositorio.
