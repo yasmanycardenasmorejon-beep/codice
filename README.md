@@ -42,6 +42,82 @@ En la pestaña **Releases** descarga el paquete de tu plataforma (Linux, macOS o
 
 > Si la sección Releases está vacía todavía, usa la instalación desde fuente. Ahí se publicarán binarios y paquetes.
 
+### Instalación por sistema operativo
+
+Para el detalle completo (requisitos, verificación y desinstalación): [docs/INSTALACION.md](docs/INSTALACION.md).
+
+#### Linux x86_64 con Debian/Ubuntu (`.deb`)
+
+```bash
+cd ~/Descargas
+gh release download v1.2.15 \
+  --repo yasmanycardenasmorejon-beep/codice \
+  --pattern 'codice_1.2.15_amd64.deb' \
+  --dir .
+sudo apt install ./codice_1.2.15_amd64.deb
+codice --version
+CodiceIDE
+```
+
+#### Linux x86_64 con `tar.gz`
+
+```bash
+cd ~/Descargas
+gh release download v1.2.15 \
+  --repo yasmanycardenasmorejon-beep/codice \
+  --pattern 'CodiceLinux-1.2.15-x86_64.tar.gz' \
+  --dir .
+tar -xzf CodiceLinux-1.2.15-x86_64.tar.gz
+cd CodiceLinux-1.2.15-x86_64
+./instalar.sh
+codice --version
+```
+
+#### macOS (fuente)
+
+```bash
+cd ~/Descargas
+gh release download v1.2.15 \
+  --repo yasmanycardenasmorejon-beep/codice \
+  --pattern 'CodiceMacOS-1.2.15-fuente.tar.gz' \
+  --dir .
+tar -xzf CodiceMacOS-1.2.15-fuente.tar.gz
+cd Codice-GitHub-1.2.15
+./build_macos.sh
+tar -xzf "dist_macos/CodiceMacOS-1.2.15-$(uname -m).tar.gz"
+cd "CodiceMacOS-1.2.15-$(uname -m)"
+./instalar.sh
+codice --version
+```
+
+Necesita Xcode Command Line Tools y Python 3; el script avisa si falta Tkinter. macOS puede pedir aprobación en Privacidad y seguridad porque el binario no está firmado/notarizado.
+
+#### Windows (fuente, PowerShell)
+
+```powershell
+cd $HOME\Downloads
+Expand-Archive .\CodiceWindows-1.2.15-fuente.zip -DestinationPath .
+cd .\Codice-GitHub-1.2.15
+py -3 -m pip install --upgrade pip
+py -3 -m pip install PyInstaller PySide6-Essentials reportlab Pillow
+py construir_todo.py
+.\build\entrega\InstaladorCodice.exe
+```
+
+Requiere Python 3.10+ y `py`. La entrega queda en `build\entrega`; si el instalador no arranca, ejecuta `CodiceIDE.exe` desde esa carpeta.
+
+#### Linux ARM
+
+No hay binario ARM oficial. Para probar, usa la fuente con Python 3:
+
+```bash
+git clone https://github.com/yasmanycardenasmorejon-beep/codice.git
+cd codice
+python3 codice.py ejemplos/01_hola_mundo.codice
+```
+
+Para compilar un binario en ARM necesitas compilar desde la fuente y ajustar el script/empaquetado; no hay paquete oficial.
+
 ## Ejemplo
 
 El archivo `ejemplos/01_hola_mundo.codice` contiene un ejemplo básico:
@@ -87,6 +163,7 @@ La conversión cubre un subconjunto de Códice y Python; no es un traductor univ
 - `manual/COMANDOS_COMPILAR.pdf` — compilación y bibliotecas.
 - `manual/` — guías del IDE, publicación y repositorio.
 - `docs/LEEME_GITHUB.md` — cómo publicar en GitHub.
+- `docs/INSTALACION.md` — comandos de instalación por sistema operativo.
 - `docs/LEEME-CI.md` — integración continua.
 - `docs/LEEME-Windows.md` — compilación en Windows.
 - `docs/PROYECTO_CODICE.md` — resumen del proyecto.

@@ -133,8 +133,9 @@ tar.gz. El nombre del activo debe coincidir exactamente.
 
 | Plataforma | Activo | Como instalar |
 | --- | --- | --- |
+| Linux x86_64 | `codice_1.2.15_amd64.deb` | `sudo apt install ./codice_1.2.15_amd64.deb` |
 | Linux x86_64 | `CodiceLinux-1.2.15-x86_64.tar.gz` | Extraer y ejecutar `./instalar.sh` |
-| macOS | `CodiceMacOS-1.2.1-x86_64.tar.gz` (legacy) | Extraer y ejecutar `./instalar.sh`; para 1.2.15 compila con `build_macos.sh` o Actions |
+| macOS | `CodiceMacOS-1.2.15-fuente.tar.gz` | Compila con `build_macos.sh` o Actions; luego ejecuta `./instalar.sh` |
 | Windows | `CodiceWindows-1.2.15-fuente.zip` | Compila con `construir_todo.py` o usa el workflow de Actions |
 
 ## 9. Checklist final
