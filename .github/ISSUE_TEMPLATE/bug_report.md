@@ -2,6 +2,7 @@
 name: Informe de error
 about: Usa esta plantilla para reportar un fallo o comportamiento incorrecto.
 title: "[Error]: "
+labels: bug
 ---
 
 <!-- Antes de abrir, revisa issues abiertos y cerrados. No incluyas tokens, contraseñas ni datos privados. -->

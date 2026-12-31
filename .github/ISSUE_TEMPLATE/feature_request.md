@@ -2,6 +2,7 @@
 name: Propuesta o mejora
 about: Propón una nueva funcionalidad, una mejora o un cambio de comportamiento.
 title: "[Mejora]: "
+labels: enhancement
 ---
 
 <!-- Revisa issues existentes antes de proponer. No incluyas datos sensibles. -->

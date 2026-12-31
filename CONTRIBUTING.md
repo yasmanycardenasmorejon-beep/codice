@@ -72,6 +72,8 @@ Algunas pruebas dependen del entorno: PDF puede fallar por rutas de Windows o po
 
 ## Enviar un pull request
 
+GitHub cargará automáticamente `.github/PULL_REQUEST_TEMPLATE.md`; compílalo con tus respuestas.
+
 1. Haz fork del repositorio y crea una rama corta y descriptiva (`fix/...`, `docs/...`, `feat/...`).
 2. Haz cambios pequeños y concretos; un PR por problema o mejora.
 3. Usa un mensaje de commit claro y específico (español o inglés, pero consistente).

@@ -2,6 +2,7 @@
 name: Documentación
 about: Reporta una errata o propón una mejora en la documentación.
 title: "[Docs]: "
+labels: documentation
 ---
 
 <!-- Revisa issues existentes. No incluyas datos sensibles. -->
